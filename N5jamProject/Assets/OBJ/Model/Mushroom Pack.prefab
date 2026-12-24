@@ -1,0 +1,1158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2290754857014581621
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8471061522278543945}
+  m_Layer: 0
+  m_Name: Mushroom Pack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8471061522278543945
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2290754857014581621}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 114.819, y: 90.533, z: 11.061}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3683246299297995675}
+  - {fileID: 7428446676785253980}
+  - {fileID: 7995792513569955352}
+  - {fileID: 25452862236484980}
+  - {fileID: 4540445213926304968}
+  - {fileID: 6554803715072904732}
+  - {fileID: 210602142248107970}
+  - {fileID: 2174022615281751112}
+  - {fileID: 2093956577470278102}
+  - {fileID: 6884081467850292481}
+  - {fileID: 8037964866885737016}
+  - {fileID: 2462500192903230690}
+  - {fileID: 5279109294157779927}
+  - {fileID: 938397730486069718}
+  - {fileID: 7809013023336237180}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &389153402432460841
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.027999878
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6509997
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6510002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.27604187
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.27604172
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -45.957
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &210602142248107970 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 389153402432460841}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &563183338498687647
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.20100403
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.40199947
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5865007
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5865009
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.39498982
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.39498964
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 67.918
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &25452862236484980 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 563183338498687647}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &760935434143059517
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.15399933
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.8109999
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5537914
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.55379176
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4396761
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.43967575
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -76.895
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (10)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &938397730486069718 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 760935434143059517}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1846783099169780643
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.18399811
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.13299942
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.386293
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.38629314
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.5922651
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.59226465
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -113.773
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (7)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &2174022615281751112 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 1846783099169780643}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1911077742192365117
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.07900238
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.5999994
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.386293
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.38629314
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.5922651
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.59226465
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -113.773
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (8)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &2093956577470278102 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 1911077742192365117}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2712916975535690505
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.35900116
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.5120001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5537914
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.55379176
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4396761
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.43967575
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -76.895
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (12)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &2462500192903230690 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 2712916975535690505}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3789565248186399856
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.11199951
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.07959938
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5208333
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5208333
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.4782601
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.4782601
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 85.12
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &3683246299297995675 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 3789565248186399856}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4073611007456332579
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.36299896
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.625
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5865007
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5865009
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.39498982
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.39498964
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 67.918
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &4540445213926304968 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 4073611007456332579}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5677227768962724924
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.42199707
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.55599976
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5537914
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.55379176
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4396761
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.43967575
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -76.895
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (13)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &5279109294157779927 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 5677227768962724924}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6342074201216490218
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.051002502
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.5479994
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5537914
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.55379176
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4396761
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.43967575
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -76.895
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (9)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &6884081467850292481 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 6342074201216490218}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6736802565522565623
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.32499695
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.3529997
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6509997
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6510002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.27604187
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.27604172
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -45.957
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &6554803715072904732 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 6736802565522565623}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6961893876823632311
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.113098145
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.23589993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.026487844
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.02648774
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7066106
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.70661044
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 175.706
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &7428446676785253980 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 6961893876823632311}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7495730344993635795
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.3619995
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.25999928
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5537914
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.55379176
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4396761
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.43967575
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -76.895
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (14)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &8037964866885737016 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 7495730344993635795}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7601086129696012787
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.19200134
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.566
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.026487844
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.02648774
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7066106
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.70661044
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 175.706
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &7995792513569955352 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 7601086129696012787}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7770282234248327063
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8471061522278543945}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.66059005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.66058993
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5537914
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.55379176
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4396761
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.43967575
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -76.895
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+      propertyPath: m_Name
+      value: Champignon_Mushroom_Half (11)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+--- !u!4 &7809013023336237180 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa0d622716cd98b458b069807893ab6d, type: 3}
+  m_PrefabInstance: {fileID: 7770282234248327063}
+  m_PrefabAsset: {fileID: 0}

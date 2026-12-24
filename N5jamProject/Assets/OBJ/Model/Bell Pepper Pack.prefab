@@ -1,0 +1,663 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5714488592427194971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 293086799781415252}
+  m_Layer: 0
+  m_Name: Bell Pepper Pack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &293086799781415252
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5714488592427194971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 114.554, y: 90.5242, z: 11.78}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6847918439250163615}
+  - {fileID: 2240600396702022311}
+  - {fileID: 4089083307244669486}
+  - {fileID: 1486074543025548201}
+  - {fileID: 4011762791132358482}
+  - {fileID: 1947416760892508896}
+  - {fileID: 2256645345265490304}
+  - {fileID: 4067565283980525444}
+  - {fileID: 1263905420011432403}
+  - {fileID: 8190079045626642914}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1375042168430038082
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.4653015
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.39939976
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9032946
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.42902097
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -50.811
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &1486074543025548201 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 1375042168430038082}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1585533378479099448
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0009994507
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.6040001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (8)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &1263905420011432403 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 1585533378479099448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1770635168541351244
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.09700012
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.34700012
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9009885
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.43384296
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 51.423
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &2240600396702022311 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 1770635168541351244}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1791183062133636715
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.5657959
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.56650066
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99874574
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.05006975
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -5.74
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &2256645345265490304 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 1791183062133636715}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2057059006829997323
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.42900085
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.019000053
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.95022863
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.31155363
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 36.306
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &1947416760892508896 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 2057059006829997323}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3469491888920166585
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.64289856
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.09980011
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &4011762791132358482 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 3469491888920166585}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4554809274595880389
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.24500275
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.5100002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &4089083307244669486 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 4554809274595880389}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4609535847520524399
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.6717987
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.29740047
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (7)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &4067565283980525444 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 4609535847520524399}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6377669868940365940
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.20189667
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.12559986
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &6847918439250163615 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 6377669868940365940}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8512850042515564041
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 293086799781415252}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8693268
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.4942378
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -59.239
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+      propertyPath: m_Name
+      value: Bell_Pepper_Yellow_Pice (9)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+--- !u!4 &8190079045626642914 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c1a39f4f5164c734593816c275a50e45, type: 3}
+  m_PrefabInstance: {fileID: 8512850042515564041}
+  m_PrefabAsset: {fileID: 0}
