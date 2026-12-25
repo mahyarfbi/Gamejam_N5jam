@@ -3,18 +3,18 @@ using UnityEngine;
 
 public class DebtUI : MonoBehaviour
 {
-    public TMP_Text debtText;
+    public TMP_Text myDebtText;
 
     void Update()
     {
-        if (DebtManager.Instance == null || debtText == null) return;
+        if (DebtManager.Instance == null || myDebtText == null) return;
 
         int debt = DebtManager.Instance.currentDebt;
         int start = DebtManager.Instance.startingDebt;
 
-        debtText.text = $"Debt: {debt} / {start}";
-
         if (debt <= 0)
-            debtText.text = "DEBT PAID!";
+            myDebtText.text = "DEBT PAID!";
+        else
+            myDebtText.text = $"YOUR DEBT: {debt} / {start}";
     }
 }

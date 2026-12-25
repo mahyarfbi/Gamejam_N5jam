@@ -217,8 +217,10 @@ GameObject:
   - component: {fileID: 723098854151795436}
   - component: {fileID: 6488544205022743206}
   - component: {fileID: 755483724743277453}
-  - component: {fileID: -7663319940981399438}
   - component: {fileID: 7649280190300885152}
+  - component: {fileID: 8993898325302662878}
+  - component: {fileID: 6527452406873632084}
+  - component: {fileID: 5660653391516088351}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -363,7 +365,6 @@ MonoBehaviour:
   handPoint: {fileID: 7860499515375798150}
   interactDistance: 3
   uiDistance: 3
-  interactPanel: {fileID: 2640995049010865924, guid: 939538234249d7f479aa1025c4513fba, type: 3}
   pv: {fileID: 755483724743277453}
   interactMask:
     serializedVersion: 2
@@ -405,26 +406,10 @@ MonoBehaviour:
   OwnershipTransfer: 0
   observableSearch: 2
   ObservedComponents:
-  - {fileID: -7663319940981399438}
+  - {fileID: 6527452406873632084}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
---- !u!114 &-7663319940981399438
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9176061949996289198}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
-  m_SynchronizePosition: 1
-  m_SynchronizeRotation: 1
-  m_SynchronizeScale: 1
-  m_UseLocal: 1
 --- !u!82 &7649280190300885152
 AudioSource:
   m_ObjectHideFlags: 0
@@ -522,3 +507,46 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8993898325302662878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9176061949996289198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e24f2f4ba29b8824aa0a417e32240157, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraDisabler
+  playerCam: {fileID: 3120182692177255027}
+  audioListener: {fileID: 3636067530591595015}
+--- !u!114 &6527452406873632084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9176061949996289198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
+  m_SynchronizePosition: 1
+  m_SynchronizeRotation: 1
+  m_SynchronizeScale: 0
+  m_UseLocal: 1
+--- !u!114 &5660653391516088351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9176061949996289198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0531710b16a7700498fa1460ac1e409a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHandVisual
+  visualHandPoint: {fileID: 7860499515375798150}

@@ -10,7 +10,7 @@ public class CustomerOrderPanel : MonoBehaviour
     public TMP_Text orderText;
 
     [Header("Range")]
-    public Transform player;
+     Transform player;
     public float showDistance = 10f;
 
     void Awake()
@@ -28,7 +28,7 @@ public class CustomerOrderPanel : MonoBehaviour
         // اگر پلیر ست نشده بود پیدا کن
         if (player == null)
         {
-            var p = FindObjectOfType<PlayerPicks>();
+            var p = FindAnyObjectByType<PlayerPicks>();
             if (p != null) player = p.transform;
         }
 

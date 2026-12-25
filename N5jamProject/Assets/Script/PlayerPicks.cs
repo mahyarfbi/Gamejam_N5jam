@@ -5,20 +5,27 @@ public class PlayerPicks : MonoBehaviour
 {
     public Camera playerCamera;
     public Transform handPoint;
+
     [Header("Interaction")]
-    public float interactDistance = 1f;   // فاصله‌ی واقعی برداشتن/گذاشتن
+    public float interactDistance = 1f;
     public float uiDistance = 3f;
-    public GameObject interactPanel;
+    GameObject interactPanel;
     public PhotonView pv;
     public LayerMask interactMask;
+
     [Header("Audio")]
     public AudioClip clip_Item;
     AudioSource audio;
-
+    PlayerHandVisual handVisual;
     GameObject holdingItem;
 
     private void Start()
     {
+        interactPanel = GameObject.Find("Item Interaction Panel");
+        if (interactPanel == null)
+            interactPanel = GameObject.Find("InteractionPanel");
+
+        handVisual = GetComponent<PlayerHandVisual>();
         audio = GetComponent<AudioSource>();
     }
 
@@ -26,6 +33,12 @@ public class PlayerPicks : MonoBehaviour
     {
         if (audio != null && clip_Item != null)
             audio.PlayOneShot(clip_Item);
+    }
+
+    string GetCleanPrefabName(GameObject obj)
+    {
+        if (obj == null) return "";
+        return obj.name.Replace("(Clone)", "");
     }
 
     void Update()
@@ -39,13 +52,14 @@ public class PlayerPicks : MonoBehaviour
 
     void CheckUI()
     {
+        if (interactPanel == null || playerCamera == null) return;
+
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, uiDistance, interactMask))
             interactPanel.SetActive(true);
         else
             interactPanel.SetActive(holdingItem != null);
     }
-
 
     void PlaceInCarton(PizzaCarton carton)
     {
@@ -57,20 +71,22 @@ public class PlayerPicks : MonoBehaviour
         }
 
         if (!carton.CanReceive(cookable)) return;
-       
-    
+
         carton.ReceivePizza(cookable);
+
         for (int i = 0; i < cookable.transform.childCount - 1; i++)
         {
             cookable.gameObject.transform.GetChild(i).gameObject.SetActive(false);
         }
-        PlayItemSound(); 
-      
+
+        if (handVisual != null)
+            handVisual.ShowItem(GetCleanPrefabName(holdingItem));
+
+        PlayItemSound();
     }
 
     void ServePizzaToCustomer(Customer customer)
     {
-        // فقط مشتری اول صف قبول می‌کنه
         CookableItem cookable = holdingItem.GetComponent<CookableItem>();
         if (cookable == null) return;
 
@@ -93,7 +109,17 @@ public class PlayerPicks : MonoBehaviour
         if (!CustomerQueue.Instance.ServeFrontCustomer(type))
             return;
 
-        Destroy(holdingItem);
+        if (handVisual != null)
+            handVisual.ClearItem();
+
+        if (holdingItem != null)
+        {
+            if (PhotonNetwork.InRoom && holdingItem.GetComponent<PhotonView>() != null)
+                PhotonNetwork.Destroy(holdingItem);
+            else
+                Destroy(holdingItem);
+        }
+
         holdingItem = null;
         PlayItemSound();
 
@@ -108,26 +134,34 @@ public class PlayerPicks : MonoBehaviour
     {
         GameObject dough = TakeDough(tray);
         if (dough == null) return;
-        
+
         holdingItem = dough;
-     //   Vector3 worldScale = holdingItem.transform.lossyScale;
-        holdingItem.transform.SetParent(handPoint);
-      //  holdingItem.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
+
+        PhotonView itemPv = holdingItem.GetComponent<PhotonView>();
+        if (itemPv != null && !itemPv.IsMine && PhotonNetwork.InRoom)
+            itemPv.TransferOwnership(PhotonNetwork.LocalPlayer);
+
+        PhotonTransformView ptv = holdingItem.GetComponent<PhotonTransformView>();
+        if (ptv != null) ptv.enabled = false;
+
+        holdingItem.transform.SetParent(handPoint, false);
         holdingItem.transform.localPosition = Vector3.zero;
         holdingItem.transform.localRotation = Quaternion.identity;
 
-        var col = holdingItem.GetComponent<Collider>();
-        if (col != null) col.enabled = false;
+        foreach (var col in holdingItem.GetComponentsInChildren<Collider>(true))
+            col.enabled = false;
 
-        var rb = holdingItem.GetComponent<Rigidbody>();
-        if (rb != null)
+        foreach (var rb in holdingItem.GetComponentsInChildren<Rigidbody>(true))
         {
             rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
 
-        PlayItemSound(); // 🔊 برداشتن خمیر از سینی
+        if (handVisual != null)
+            handVisual.ShowItem(GetCleanPrefabName(holdingItem));
+
+        PlayItemSound();
     }
 
     public GameObject TakeDough(PizzaTray tray)
@@ -197,7 +231,10 @@ public class PlayerPicks : MonoBehaviour
         oven.PlacePizza(cookable);
         holdingItem = null;
 
-        PlayItemSound(); // 🔊 گذاشتن توی تنور
+        if (handVisual != null)
+            handVisual.ClearItem();
+
+        PlayItemSound();
     }
 
     void TakeFromOven(Oven oven)
@@ -205,7 +242,7 @@ public class PlayerPicks : MonoBehaviour
         CookableItem pizza = oven.TakePizza();
         if (pizza == null) return;
 
-        PickGroundItem(pizza.gameObject); // صدای برداشتن داخل PickGroundItem پخش می‌شه
+        PickGroundItem(pizza.gameObject);
 
         string stateStr = pizza.CurrentState switch
         {
@@ -219,29 +256,24 @@ public class PlayerPicks : MonoBehaviour
 
     void TakeNewItem(GameObject prefab)
     {
-      
-        holdingItem = Instantiate(prefab, handPoint.position, handPoint.rotation);
-        Vector3 worldScale = holdingItem.transform.lossyScale;
-        holdingItem.transform.SetParent(handPoint);
-      
-        holdingItem.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
-        Rigidbody rb = holdingItem.GetComponent<Rigidbody>();
-        if (rb != null) { rb.isKinematic = true; rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; }
+        string prefabName = prefab.name;
 
-        Collider col = holdingItem.GetComponent<Collider>();
-        if (col != null) col.enabled = false;
+        if (PhotonNetwork.InRoom)
+            holdingItem = PhotonNetwork.Instantiate(prefabName, handPoint.position, handPoint.rotation);
+        else
+            holdingItem = Instantiate(prefab, handPoint.position, handPoint.rotation);
 
-        PlayItemSound(); // 🔊 برداشتن آیتم از ماشین
-    }
+        PhotonView itemPv = holdingItem.GetComponent<PhotonView>();
+        if (itemPv != null && !itemPv.IsMine && PhotonNetwork.InRoom)
+            itemPv.TransferOwnership(PhotonNetwork.LocalPlayer);
 
-    void PickGroundItem(GameObject obj)
-    {
-        holdingItem = obj;
-     //   Vector3 worldScale = obj.transform.lossyScale;
-        holdingItem.transform.SetParent(handPoint);
+        PhotonTransformView ptv = holdingItem.GetComponent<PhotonTransformView>();
+        if (ptv != null) ptv.enabled = false;
+
+        holdingItem.transform.SetParent(handPoint, false);
         holdingItem.transform.localPosition = Vector3.zero;
         holdingItem.transform.localRotation = Quaternion.identity;
-    //   obj.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
+
         foreach (var rb in holdingItem.GetComponentsInChildren<Rigidbody>(true))
         {
             rb.isKinematic = true;
@@ -250,11 +282,43 @@ public class PlayerPicks : MonoBehaviour
         }
 
         foreach (var col in holdingItem.GetComponentsInChildren<Collider>(true))
-        {
             col.enabled = false;
+
+        if (handVisual != null)
+            handVisual.ShowItem(GetCleanPrefabName(holdingItem));
+
+        PlayItemSound();
+    }
+
+    void PickGroundItem(GameObject obj)
+    {
+        holdingItem = obj;
+
+        PhotonView itemPv = holdingItem.GetComponent<PhotonView>();
+        if (itemPv != null && !itemPv.IsMine && PhotonNetwork.InRoom)
+            itemPv.TransferOwnership(PhotonNetwork.LocalPlayer);
+
+        PhotonTransformView ptv = holdingItem.GetComponent<PhotonTransformView>();
+        if (ptv != null) ptv.enabled = false;
+
+        holdingItem.transform.SetParent(handPoint, false);
+        holdingItem.transform.localPosition = Vector3.zero;
+        holdingItem.transform.localRotation = Quaternion.identity;
+
+        foreach (var rb in holdingItem.GetComponentsInChildren<Rigidbody>(true))
+        {
+            rb.isKinematic = true;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
         }
 
-        PlayItemSound(); // 🔊 برداشتن از زمین یا تنور
+        foreach (var col in holdingItem.GetComponentsInChildren<Collider>(true))
+            col.enabled = false;
+
+        if (handVisual != null)
+            handVisual.ShowItem(GetCleanPrefabName(holdingItem));
+
+        PlayItemSound();
     }
 
     void PlaceOnTray(PizzaTray tray)
@@ -271,20 +335,25 @@ public class PlayerPicks : MonoBehaviour
                 return;
             }
             if (item.gameObject.name != "Pitza(Clone)" && item.gameObject.name != "PitzaRaw") return;
-        //    Vector3 worldScale = holdingItem.transform.lossyScale;
+
             holdingItem.transform.SetParent(tray.putPoint);
-      //      holdingItem.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
             holdingItem.transform.position = tray.putPoint.position;
             holdingItem.transform.rotation = tray.putPoint.rotation;
 
-            Collider col = holdingItem.GetComponent<Collider>();
-            if (col != null) col.enabled = true;
+            foreach (var col in holdingItem.GetComponentsInChildren<Collider>(true))
+                col.enabled = true;
 
-            Rigidbody rb = holdingItem.GetComponent<Rigidbody>();
-            if (rb != null) rb.isKinematic = true;
+            foreach (var rb in holdingItem.GetComponentsInChildren<Rigidbody>(true))
+                rb.isKinematic = true;
+
+            PhotonTransformView ptv = holdingItem.GetComponent<PhotonTransformView>();
+            if (ptv != null) ptv.enabled = true;
+
+            if (handVisual != null)
+                handVisual.ClearItem();
 
             holdingItem = null;
-            PlayItemSound(); // 🔊 گذاشتن خمیر روی سینی
+            PlayItemSound();
             return;
         }
 
@@ -302,21 +371,42 @@ public class PlayerPicks : MonoBehaviour
         }
 
         Transform visual = tray.Dough.transform.Find(item.ingredientType.ToString());
-        visual.gameObject.SetActive(true);
+        if (visual != null)
+            visual.gameObject.SetActive(true);
 
-        Destroy(holdingItem);
+        if (handVisual != null)
+            handVisual.ClearItem();
+
+        if (holdingItem != null)
+        {
+            if (PhotonNetwork.InRoom && holdingItem.GetComponent<PhotonView>() != null)
+                PhotonNetwork.Destroy(holdingItem);
+            else
+                Destroy(holdingItem);
+        }
+
         holdingItem = null;
-        PlayItemSound(); // 🔊 اضافه کردن تاپینگ روی پیتزا
+        PlayItemSound();
     }
 
     void DropItem()
     {
         if (holdingItem == null) return;
 
+        if (handVisual != null)
+            handVisual.ClearItem();
+
+        PhotonTransformView ptv = holdingItem.GetComponent<PhotonTransformView>();
+        if (ptv != null) ptv.enabled = true;
+
         holdingItem.transform.SetParent(null);
         holdingItem.transform.position =
             playerCamera.transform.position +
             playerCamera.transform.forward * 1.2f;
+
+        PhotonView itemPv = holdingItem.GetComponent<PhotonView>();
+        if (itemPv != null && !itemPv.IsMine && PhotonNetwork.InRoom)
+            itemPv.TransferOwnership(PhotonNetwork.LocalPlayer);
 
         foreach (var rb in holdingItem.GetComponentsInChildren<Rigidbody>(true))
         {
@@ -326,11 +416,9 @@ public class PlayerPicks : MonoBehaviour
         }
 
         foreach (var col in holdingItem.GetComponentsInChildren<Collider>(true))
-        {
             col.enabled = true;
-        }
 
         holdingItem = null;
-        PlayItemSound(); // 🔊 انداختن آیتم
+        PlayItemSound();
     }
 }

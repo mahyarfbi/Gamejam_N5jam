@@ -1,15 +1,21 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Photon.Pun;
 
 public class CustomerQueue : MonoBehaviour
 {
     public static CustomerQueue Instance { get; private set; }
 
+    [Header("Shop Owner")]
+    [Tooltip("شماره ActorNumber بازیکنی که این مغازه مال اونه (1 یا 2). اگه 0 باشه برای تست آفلاین همه کار می‌کنه.")]
+    public int ownerActorNumber = 1;
+
     [Header("Refs")]
-    public GameObject[] customerPrefabs;   // 🆕 آرایه‌ی پریفب‌های مشتری
+    public GameObject[] customerPrefabs;
     public Transform spawnPoint;
     public Transform exitPoint;
     public List<Transform> queuePositions = new List<Transform>();
+
     [Header("Queue")]
     public int maxQueueSize = 5;
     public float spawnInterval = 6f;
@@ -26,11 +32,31 @@ public class CustomerQueue : MonoBehaviour
 
     public Customer FrontCustomer => customers.Count > 0 ? customers[0] : null;
 
-    void Awake() { Instance = this; }
-    void Start() { spawnTimer = 1f; }
+    void Awake()
+    {
+        // فقط مغازه‌ای که مال بازیکن خودمه Instance می‌شه
+        if (!PhotonNetwork.InRoom || PhotonNetwork.LocalPlayer.ActorNumber == ownerActorNumber || ownerActorNumber == 0)
+        {
+            Instance = this;
+        }
+    }
+
+    void Start()
+    {
+        spawnTimer = 1f;
+    }
+
+    bool IsMyShop()
+    {
+        if (!PhotonNetwork.InRoom) return true; // تست آفلاین
+        if (ownerActorNumber == 0) return true;
+        return PhotonNetwork.LocalPlayer.ActorNumber == ownerActorNumber;
+    }
 
     void Update()
     {
+        if (!IsMyShop()) return;
+
         spawnTimer -= Time.deltaTime;
         int limit = Mathf.Min(maxQueueSize, queuePositions.Count);
 
@@ -59,9 +85,7 @@ public class CustomerQueue : MonoBehaviour
                 path.Add(queuePositions[i].position);
         }
 
-        // 🆕 انتخاب رندوم از آرایه
         GameObject prefab = customerPrefabs[Random.Range(0, customerPrefabs.Length)];
-
         GameObject go = Instantiate(prefab, spawnPos, Quaternion.identity);
         Customer c = go.GetComponent<Customer>();
         if (c == null) { Destroy(go); return; }
@@ -70,7 +94,7 @@ public class CustomerQueue : MonoBehaviour
         customers.Add(c);
     }
 
-    // 🆕 تحویل پیتزا به مشتری اول صف (بدون تداخل کالایدر)
+    // سرو کردن مشتری اول صف همین مغازه (لوکال)
     public bool ServeFrontCustomer(PizzaType type)
     {
         if (customers.Count == 0) return false;

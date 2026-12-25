@@ -43,6 +43,12 @@ MonoBehaviour:
   - RPC_LoadGameScene
   - RPC_SpawnCustomer
   - RPC_AcceptPizza
+  - RPC_ClearItem
+  - RPC_ShowItem
+  - RPC_SyncTransform
+  - RPC_DeclareWinner
+  - RPC_UpdateRivalDebt
+  - RPC_SetHeldState
   DisableAutoOpenWizard: 1
-  ShowSettings: 0
+  ShowSettings: 1
   DevRegionSetOnce: 0

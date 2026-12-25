@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8663968084710110476
+--- !u!1 &6417500677446277204
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,49 +8,52 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5791067074243797906}
-  - component: {fileID: 5380618801061289926}
-  - component: {fileID: 1545580359215972266}
-  - component: {fileID: 5674026596820853470}
-  - component: {fileID: 2942932372033126905}
-  - component: {fileID: 6233064113351832597}
+  - component: {fileID: 3730732574434307876}
+  - component: {fileID: 4530207805598234952}
+  - component: {fileID: 4749699532478979609}
+  - component: {fileID: 365927910083430573}
+  - component: {fileID: 5044531542441678650}
+  - component: {fileID: 5766840710089129055}
+  - component: {fileID: 2982485382147910710}
+  - component: {fileID: -8540952249601641787}
+  - component: {fileID: 2634276591266577434}
   m_Layer: 3
-  m_Name: Sauce
+  m_Name: Bellpepper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5791067074243797906
+--- !u!4 &3730732574434307876
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8663968084710110476}
+  m_GameObject: {fileID: 6417500677446277204}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
-  m_LocalPosition: {x: 28.174, y: 2.75, z: -50.693}
-  m_LocalScale: {x: 3, y: 3, z: 3}
-  m_ConstrainProportionsScale: 1
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 31.387, y: 3.003, z: -56.016}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &5380618801061289926
+--- !u!33 &4530207805598234952
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8663968084710110476}
-  m_Mesh: {fileID: -6526078932420169661, guid: 783af1ebf9918a141a210a8be42f74fa, type: 3}
---- !u!23 &1545580359215972266
+  m_GameObject: {fileID: 6417500677446277204}
+  m_Mesh: {fileID: -2684356739913214782, guid: e3b492bfcff782145b9528b9d79ee101, type: 3}
+--- !u!23 &4749699532478979609
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8663968084710110476}
+  m_GameObject: {fileID: 6417500677446277204}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -93,13 +96,26 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5674026596820853470
+--- !u!114 &365927910083430573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6417500677446277204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dacca9914e7f1240a9fb6357d5cb055, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AllItem
+  ingredientType: 8
+--- !u!65 &5044531542441678650
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8663968084710110476}
+  m_GameObject: {fileID: 6417500677446277204}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -112,15 +128,15 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.07616699, y: 0.28643444, z: 0.07616699}
-  m_Center: {x: 0.000003967434, y: 0.14321686, z: 0}
---- !u!54 &2942932372033126905
+  m_Size: {x: 0.11913658, y: 0.19132522, z: 0.10512699}
+  m_Center: {x: 0.0000036992133, y: 0.09566261, z: 0.00000047683716}
+--- !u!54 &5766840710089129055
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8663968084710110476}
+  m_GameObject: {fileID: 6417500677446277204}
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
@@ -141,16 +157,61 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &6233064113351832597
+--- !u!65 &2982485382147910710
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6417500677446277204}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.72, y: 0.67, z: 0.65}
+  m_Center: {x: 0.0000036992133, y: 0.09566261, z: 0.00000047683716}
+--- !u!114 &-8540952249601641787
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8663968084710110476}
+  m_GameObject: {fileID: 6417500677446277204}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dacca9914e7f1240a9fb6357d5cb055, type: 3}
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AllItem
-  ingredientType: 1
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents:
+  - {fileID: 0}
+  - {fileID: 2634276591266577434}
+  sceneViewId: 0
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
+--- !u!114 &2634276591266577434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6417500677446277204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2732476670c27b47a7f30e8bb47e5ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemNetworkSyncRPC
+  lerpSpeed: 18
