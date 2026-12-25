@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2353892507528513944}
   - component: {fileID: 4697930740961868850}
   - component: {fileID: 563209182810769068}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tomato
   m_TagString: Untagged
   m_Icon: {fileID: 0}

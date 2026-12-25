@@ -21,51 +21,78 @@ public class Customer : MonoBehaviour
 
     [Header("Movement")]
     public float moveSpeed = 2f;
-    public float rotationSpeed = 8f;
+    public float rotationSpeed = 12f;
 
-    Vector3 targetPosition;
-    bool hasTarget;
+    [Header("Visual Rotation Fix")]
+    public Transform visualRoot;                 // مدل کاراکتر (فرزند)
+    public Vector3 visualForwardFixEuler = Vector3.zero; // 0/90/180/-90 تست کن
+
+    [Header("Animation")]
+    public Animator animator;
+    public float greetingDuration = 1.2f;
+
+    List<Vector3> waypoints = new List<Vector3>();
+    int currentWaypointIndex = 0;
+    bool isFrontCustomer = false;
+    Vector3 pendingExitPos;
+
+    bool hasTarget => currentWaypointIndex < waypoints.Count;
 
     Dictionary<PizzaType, int> remaining = new Dictionary<PizzaType, int>();
+
+    void Awake()
+    {
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (visualRoot != null)
+            visualRoot.localRotation = Quaternion.Euler(visualForwardFixEuler);
+    }
 
     void Update()
     {
         if (!hasTarget) return;
 
-        Vector3 dir = targetPosition - transform.position;
-        dir.y = 0;
+        Vector3 targetPos = waypoints[currentWaypointIndex];
+        Vector3 dir = targetPos - transform.position;
+        dir.y = 0f;
 
         if (dir.sqrMagnitude > 0.01f)
         {
+            // حرکت
             transform.position += dir.normalized * moveSpeed * Time.deltaTime;
 
-            if (dir.sqrMagnitude > 0.001f)
-            {
-                Quaternion look = Quaternion.LookRotation(dir);
-                transform.rotation = Quaternion.Slerp(transform.rotation, look, rotationSpeed * Time.deltaTime);
-            }
+            // چرخش دقیق رو به مسیر (بدون آفست!)
+            Quaternion targetRot = Quaternion.LookRotation(dir);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
         }
         else
         {
-            hasTarget = false;
+            // رسید به این پوینت
+            currentWaypointIndex++;
 
-            if (state == CustomerState.WalkingToExit)
+            if (!hasTarget)
             {
-                state = CustomerState.Done;
-                Destroy(gameObject);
-            }
-            else if (state == CustomerState.WalkingToQueue)
-            {
-                state = CustomerState.WaitingInQueue;
+                if (state == CustomerState.WalkingToExit)
+                {
+                    state = CustomerState.Done;
+                    Destroy(gameObject);
+                }
+                else if (state == CustomerState.WalkingToQueue)
+                {
+                    state = isFrontCustomer ? CustomerState.BeingServed : CustomerState.WaitingInQueue;
+                    SetWalkingAnim(false);
+                }
             }
         }
     }
 
-    public void Initialize(int id, CustomerOrder newOrder, Vector3 spawnPos, Vector3 firstTarget)
+    public void Initialize(int id, CustomerOrder newOrder, Vector3 spawnPos, List<Vector3> path, bool front)
     {
         customerId = id;
         order = newOrder;
         transform.position = spawnPos;
+        isFrontCustomer = front;
 
         if (orderText == null)
             orderText = GetComponentInChildren<TMP_Text>();
@@ -77,45 +104,139 @@ public class Customer : MonoBehaviour
         RefreshUI();
 
         state = CustomerState.WalkingToQueue;
-        WalkTo(firstTarget);
+        FollowPath(path);
     }
 
-    void WalkTo(Vector3 pos)
+    public void FollowPath(List<Vector3> path)
     {
-        targetPosition = pos;
-        hasTarget = true;
+        waypoints.Clear();
+        currentWaypointIndex = 0;
+
+        if (path != null)
+            waypoints.AddRange(path);
+
+        if (hasTarget)
+        {
+            SetWalkingAnim(true);
+            SetHappyWalkAnim(false);
+
+            Vector3 firstDir = waypoints[0] - transform.position;
+            firstDir.y = 0f;
+            if (firstDir.sqrMagnitude > 0.001f)
+                transform.rotation = Quaternion.LookRotation(firstDir);
+        }
     }
 
-    public void GoToQueuePosition(Vector3 pos)
+    public void GoToQueuePosition(Vector3 pos, bool front)
     {
         if (state == CustomerState.WalkingToExit || state == CustomerState.Done) return;
+
+        isFrontCustomer = front;
 
         if (Vector3.Distance(transform.position, pos) > 0.1f)
         {
             state = CustomerState.WalkingToQueue;
-            WalkTo(pos);
+            FollowPath(new List<Vector3> { pos });
         }
         else
         {
-            state = CustomerState.WaitingInQueue;
-            hasTarget = false;
+            state = isFrontCustomer ? CustomerState.BeingServed : CustomerState.WaitingInQueue;
+            waypoints.Clear();
+            currentWaypointIndex = 0;
+            SetWalkingAnim(false);
         }
     }
 
     public void SetBeingServed()
     {
         if (state == CustomerState.WalkingToExit || state == CustomerState.Done) return;
-        state = CustomerState.BeingServed;
-        RefreshUI();
+
+        isFrontCustomer = true;
+
+        if (!hasTarget)
+        {
+            state = CustomerState.BeingServed;
+            SetWalkingAnim(false);
+            RefreshUI();
+        }
     }
 
-    // ✅ این همون متد Leave هست
     public void Leave(Vector3 exitPos)
     {
-        Debug.Log($"Leave called for #{customerId}, exitPos = {exitPos}");
+        isFrontCustomer = false;
+        SetWalkingAnim(false);
+        SetHappyWalkAnim(false);
+
+        waypoints.Clear();
+        currentWaypointIndex = 0;
+
+        pendingExitPos = exitPos;
+
+        if (animator != null)
+            animator.SetTrigger("Greeting");
+
+        StartCoroutine(GreetingThenExit());
+    }
+    System.Collections.IEnumerator GreetingThenExit()
+    {
+        // صبر کن تا Greeting وارد بشه و تموم بشه
+        yield return new WaitForSeconds(0.1f); // یک فریم برای تریگر
+
+        if (animator != null)
+        {
+            while (true)
+            {
+                AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+                if (stateInfo.IsName("Greeting"))
+                {
+                    // اگر نرمالایز تایم >= 1 شد یعنی تموم شده
+                    if (stateInfo.normalizedTime >= 1f && !animator.IsInTransition(0))
+                        break;
+                }
+                else if (!animator.IsInTransition(0))
+                {
+                    // اگر از Greeting خارج شد، یعنی تموم شده
+                    break;
+                }
+                yield return null;
+            }
+        }
+        else
+        {
+            yield return new WaitForSeconds(greetingDuration);
+        }
+
+        // حالا راه بیفت
         state = CustomerState.WalkingToExit;
-        WalkTo(exitPos);
-        if (orderText != null) orderText.gameObject.SetActive(false);
+        SetHappyWalkAnim(true);
+        SetWalkingAnim(false);
+
+        if (orderText != null)
+            orderText.gameObject.SetActive(false);
+
+        FollowPath(new List<Vector3> { pendingExitPos });
+    }
+
+    void StartHappyExit()
+    {
+        state = CustomerState.WalkingToExit;
+        SetHappyWalkAnim(true);
+        SetWalkingAnim(false);
+
+        if (orderText != null)
+            orderText.gameObject.SetActive(false);
+
+        FollowPath(new List<Vector3> { pendingExitPos });
+    }
+
+    void SetWalkingAnim(bool value)
+    {
+        if (animator != null) animator.SetBool("Walking", value);
+    }
+
+    void SetHappyWalkAnim(bool value)
+    {
+        if (animator != null) animator.SetBool("HappyWalk", value);
     }
 
     public bool NeedsPizza(PizzaType type)

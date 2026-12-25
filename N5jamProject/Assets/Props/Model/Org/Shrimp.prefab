@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4542650805838107811}
   - component: {fileID: 5299912175633766891}
   - component: {fileID: 4894836744226704007}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Shrimp
   m_TagString: Untagged
   m_Icon: {fileID: 0}

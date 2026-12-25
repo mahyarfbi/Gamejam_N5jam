@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5038522591562981189}
   - component: {fileID: 6828909430051794159}
   - component: {fileID: 3110668448369818670}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Mushroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}

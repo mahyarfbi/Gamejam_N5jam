@@ -10,7 +10,7 @@ public class PlayerPicks : MonoBehaviour
     public float uiDistance = 3f;
     public GameObject interactPanel;
     public PhotonView pv;
-
+    public LayerMask interactMask;
     [Header("Audio")]
     public AudioClip clip_Item;
     AudioSource audio;
@@ -40,11 +40,12 @@ public class PlayerPicks : MonoBehaviour
     void CheckUI()
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, uiDistance))
+        if (Physics.Raycast(ray, out RaycastHit hit, uiDistance, interactMask))
             interactPanel.SetActive(true);
         else
             interactPanel.SetActive(holdingItem != null);
     }
+
 
     void PlaceInCarton(PizzaCarton carton)
     {
@@ -56,83 +57,62 @@ public class PlayerPicks : MonoBehaviour
         }
 
         if (!carton.CanReceive(cookable)) return;
-
+       
+    
         carton.ReceivePizza(cookable);
-        PlayItemSound(); // 🔊 گذاشتن توی کارتن
-        // ✅ holdingItem = null نکن — پیتزا هنوز دستته
+        for (int i = 0; i < cookable.transform.childCount - 1; i++)
+        {
+            cookable.gameObject.transform.GetChild(i).gameObject.SetActive(false);
+        }
+        PlayItemSound(); 
+      
     }
 
     void ServePizzaToCustomer(Customer customer)
     {
-        if (customer == null) return;
-
-        if (customer.state == CustomerState.WalkingToExit || customer.state == CustomerState.Done)
-        {
-            Debug.Log("Customer is leaving");
-            return;
-        }
-
+        // فقط مشتری اول صف قبول می‌کنه
         CookableItem cookable = holdingItem.GetComponent<CookableItem>();
-        if (cookable == null)
-        {
-            Debug.Log("Item cannot be served");
-            return;
-        }
+        if (cookable == null) return;
 
         if (cookable.CurrentState != PizzaState.Cooked)
         {
-            Debug.Log(cookable.CurrentState == PizzaState.Raw ? "Pizza is RAW" : "Pizza is BURNT");
+            Debug.Log("Pizza is not cooked");
             return;
         }
 
         if (!cookable.IdentifiedType.HasValue)
         {
-            Debug.Log("Pizza not packaged yet or is SHEET!");
-            if (cookable.IsPackaged)
-                DebtManager.Instance?.OnSheetSold();
+            Debug.Log("Pizza is SHEET or not packaged");
             return;
         }
 
         PizzaType type = cookable.IdentifiedType.Value;
 
-        if (!customer.NeedsPizza(type))
-        {
-            Debug.Log($"Customer #{customer.customerId} did not order {type}");
-            return;
-        }
+        if (CustomerQueue.Instance == null) return;
 
-        customer.AcceptPizza(type);
+        if (!CustomerQueue.Instance.ServeFrontCustomer(type))
+            return;
+
         Destroy(holdingItem);
         holdingItem = null;
-
-        PlayItemSound(); // 🔊 تحویل دادن پیتزا به مشتری
+        PlayItemSound();
 
         if (DebtManager.Instance != null)
             DebtManager.Instance.OnPizzaSold(type);
 
-        Debug.Log($"SOLD: {type} to customer #{customer.customerId}");
-
         if (CustomerOrderPanel.Instance != null)
-            CustomerOrderPanel.Instance.RefreshIfShowing(customer);
-
-        if (customer.IsOrderComplete())
-        {
-            Debug.Log($"ORDER COMPLETE: customer #{customer.customerId}");
-
-            if (CustomerQueue.Instance != null)
-                CustomerQueue.Instance.ServeCustomer(customer);
-            else
-                Debug.LogError("CustomerQueue.Instance is null! Cannot serve.");
-        }
+            CustomerOrderPanel.Instance.RefreshIfShowing(CustomerQueue.Instance.FrontCustomer);
     }
 
     void TakePizzaFromTray(PizzaTray tray)
     {
         GameObject dough = TakeDough(tray);
         if (dough == null) return;
-
+        
         holdingItem = dough;
+     //   Vector3 worldScale = holdingItem.transform.lossyScale;
         holdingItem.transform.SetParent(handPoint);
+      //  holdingItem.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
         holdingItem.transform.localPosition = Vector3.zero;
         holdingItem.transform.localRotation = Quaternion.identity;
 
@@ -162,7 +142,7 @@ public class PlayerPicks : MonoBehaviour
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactMask))
         {
             // ---- دست خالی ----
             if (holdingItem == null)
@@ -201,7 +181,7 @@ public class PlayerPicks : MonoBehaviour
 
     void PlaceInOven(Oven oven)
     {
-        CookableItem cookable = holdingItem.GetComponent<CookableItem>();
+        CookableItem cookable = holdingItem.GetComponentInChildren<CookableItem>();
         if (cookable == null)
         {
             Debug.Log("این آیتم قابل پختن نیست");
@@ -257,11 +237,11 @@ public class PlayerPicks : MonoBehaviour
     void PickGroundItem(GameObject obj)
     {
         holdingItem = obj;
-        Vector3 worldScale = obj.transform.lossyScale;
+     //   Vector3 worldScale = obj.transform.lossyScale;
         holdingItem.transform.SetParent(handPoint);
         holdingItem.transform.localPosition = Vector3.zero;
         holdingItem.transform.localRotation = Quaternion.identity;
-        obj.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
+    //   obj.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
         foreach (var rb in holdingItem.GetComponentsInChildren<Rigidbody>(true))
         {
             rb.isKinematic = true;
@@ -291,9 +271,9 @@ public class PlayerPicks : MonoBehaviour
                 return;
             }
             if (item.gameObject.name != "Pitza(Clone)" && item.gameObject.name != "PitzaRaw") return;
-            Vector3 worldScale = holdingItem.transform.lossyScale;
+        //    Vector3 worldScale = holdingItem.transform.lossyScale;
             holdingItem.transform.SetParent(tray.putPoint);
-            holdingItem.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
+      //      holdingItem.transform.localScale = new Vector3(worldScale.x / handPoint.lossyScale.x, worldScale.y / handPoint.lossyScale.y, worldScale.z / handPoint.lossyScale.z);
             holdingItem.transform.position = tray.putPoint.position;
             holdingItem.transform.rotation = tray.putPoint.rotation;
 

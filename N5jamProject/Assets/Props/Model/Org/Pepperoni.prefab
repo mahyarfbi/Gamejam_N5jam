@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 3462197794299134861}
   - component: {fileID: 2198461915160918671}
   - component: {fileID: 1165843503423130334}
-  m_Layer: 0
-  m_Name: Peperoni 1
+  m_Layer: 3
+  m_Name: Pepperoni
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -129,7 +129,7 @@ GameObject:
   - component: {fileID: 6411361721373800255}
   - component: {fileID: 5756186269774449907}
   - component: {fileID: 4310990686704583482}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Pepperoni_Final
   m_TagString: Untagged
   m_Icon: {fileID: 0}

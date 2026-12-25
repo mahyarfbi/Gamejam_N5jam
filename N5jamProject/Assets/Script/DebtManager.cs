@@ -30,9 +30,13 @@ public class DebtManager : MonoBehaviour
     {
         int reward = type switch
         {
-            PizzaType.Margherita => margheritaReward,
-            PizzaType.Pepperoni => pepperoniReward,
-            //PizzaType.MeatLovers => meatLoversReward,
+            PizzaType.Marinara => 8,
+            PizzaType.Margherita => 10,
+            PizzaType.Pepperoni => 14,
+            PizzaType.Funghi => 14,
+            PizzaType.PepperoniMushroom => 20,
+            PizzaType.Vegetariana => 22,
+            PizzaType.Seafood => 28,
             _ => 0
         };
 
@@ -40,12 +44,6 @@ public class DebtManager : MonoBehaviour
         if (currentDebt < 0) currentDebt = 0;
 
         Debug.Log($"[Debt] Sold {type} → -{reward} → {currentDebt}");
-
-        if (IsDebtPaid)
-        {
-            Debug.Log("🏆 DEBT PAID! (local)");
-            // 🆕 بعداً: اینجا RPC بفرست به رقیب
-        }
     }
 
     public void OnSheetSold()

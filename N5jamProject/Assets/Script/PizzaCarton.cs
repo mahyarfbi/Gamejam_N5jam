@@ -91,7 +91,16 @@ public class PizzaCarton : MonoBehaviour
     // 🎨 تغییر مدل: اگه زیرآبجکت‌هایی به اسم Model_Margherita / Model_Pepperoni / Model_MeatLovers / Model_Sheet داری
     void SwitchModel(CookableItem pizza, string modelKey)
     {
-        string[] keys = { "Margherita", "Pepperoni", "MeatLovers", "Sheet" };
+        string[] keys = {
+        "Margherita",
+        "Pepperoni",
+        "Funghi",
+        "Vegetariana",
+        "PepperoniMushroom",
+        "Seafood",
+        "Marinara",
+        "Sheet"
+    };
 
         foreach (var key in keys)
         {

@@ -10,6 +10,7 @@ public enum IngredientType
      Herbs,
     Mushroom,
     Shrimp,
-    Tomato
+    Tomato,
+    Bellpepper
 }
 

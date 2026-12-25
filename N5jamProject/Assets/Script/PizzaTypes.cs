@@ -1,6 +1,10 @@
 public enum PizzaType
 {
     Margherita,
-    Pepperoni//,
-   // MeatLovers
+    Pepperoni,
+    Funghi,
+    Vegetariana,
+    PepperoniMushroom,
+    Seafood,
+    Marinara
 }

@@ -39,7 +39,7 @@ public class Oven : MonoBehaviour
         timer = 0f;
         isCooking = true;
         alarmPlayed = false; // 🆕 ریست الارم برای پیتزای جدید
-
+       
         pizza.transform.SetParent(putPoint);
         pizza.transform.localPosition = Vector3.zero;
         pizza.transform.localRotation = Quaternion.identity;

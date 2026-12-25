@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8022727437905697513}
   - component: {fileID: 8935862942547870119}
   - component: {fileID: 6381279094133580588}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.006
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 1900728126496416714}
   - component: {fileID: 5068204735419142523}
   - component: {fileID: 2887405873413665132}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.009
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 3259819245173181560}
   - component: {fileID: 2616738648581436638}
   - component: {fileID: 1612408791040841656}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.008
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -283,8 +283,8 @@ GameObject:
   - component: {fileID: 5831051262476631502}
   - component: {fileID: 3978928854926314032}
   - component: {fileID: -3682452686513005289}
-  m_Layer: 0
-  m_Name: Herb
+  m_Layer: 3
+  m_Name: Herbs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -410,7 +410,7 @@ GameObject:
   - component: {fileID: 8822512588244691844}
   - component: {fileID: 2310191280574857916}
   - component: {fileID: 6185246102170831162}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fresh_Basil_Leaf
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -500,7 +500,7 @@ GameObject:
   - component: {fileID: 5871135522107157352}
   - component: {fileID: 8851388072436338870}
   - component: {fileID: 2341622218302404300}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.005
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -590,7 +590,7 @@ GameObject:
   - component: {fileID: 699966974811241895}
   - component: {fileID: 3919173739697360530}
   - component: {fileID: 6374975998864815496}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -680,7 +680,7 @@ GameObject:
   - component: {fileID: 3812955214453878562}
   - component: {fileID: 900171905391164336}
   - component: {fileID: 5123116992817681980}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.007
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -770,7 +770,7 @@ GameObject:
   - component: {fileID: 6539981285204481713}
   - component: {fileID: 4893627627013752601}
   - component: {fileID: 8957377244946455363}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -860,7 +860,7 @@ GameObject:
   - component: {fileID: 7377809264322008665}
   - component: {fileID: 4383076407419579298}
   - component: {fileID: 6975089010477347105}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Main_Vein
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -950,7 +950,7 @@ GameObject:
   - component: {fileID: 6384860076067005818}
   - component: {fileID: 8638926824851602104}
   - component: {fileID: 2297853366497430533}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1040,7 +1040,7 @@ GameObject:
   - component: {fileID: 2012390607693899702}
   - component: {fileID: 6552734395273357801}
   - component: {fileID: 128771484285561763}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1130,7 +1130,7 @@ GameObject:
   - component: {fileID: 8722623537107042141}
   - component: {fileID: 7374460834165365386}
   - component: {fileID: 51793024334316838}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Basil_Side_Vein
   m_TagString: Untagged
   m_Icon: {fileID: 0}

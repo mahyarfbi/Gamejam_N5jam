@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2587152598503623442}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Bread
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 4369218829352585469}
   - component: {fileID: 5528608009684423042}
   - component: {fileID: 5710284521403153726}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Pizza_Dough_Final
   m_TagString: Untagged
   m_Icon: {fileID: 0}

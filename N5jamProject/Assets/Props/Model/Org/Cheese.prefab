@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5769004819900919898}
   - component: {fileID: 2535896185273979886}
   - component: {fileID: 2476962722436277065}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cheese
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,6 +107,10 @@ PrefabInstance:
     - target: {fileID: 3112338198964732227, guid: 06e84a8ac644bbb498a652e3e3072d88, type: 3}
       propertyPath: m_Name
       value: Cheese
+      objectReference: {fileID: 0}
+    - target: {fileID: 3112338198964732227, guid: 06e84a8ac644bbb498a652e3e3072d88, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7425603155818919649, guid: 06e84a8ac644bbb498a652e3e3072d88, type: 3}
       propertyPath: m_LocalPosition.x
