@@ -10,15 +10,15 @@ public class PlayerHandVisual : MonoBehaviourPun
     // از طرف خودت صدا زده می‌شه وقتی آیتم برداشتی
     public void ShowItem(string prefabName)
     {
-        if (photonView == null) return;
-        photonView.RPC(nameof(RPC_ShowItem), RpcTarget.Others, prefabName);
+        if (PhotonNetwork.InRoom && photonView != null)
+           photonView.RPC(nameof(RPC_ShowItem), RpcTarget.Others, prefabName);
     }
 
     // از طرف خودت صدا زده می‌شه وقتی آیتم رو گذاشتی/سرو کردی/انداختی
     public void ClearItem()
     {
-        if (photonView == null) return;
-        photonView.RPC(nameof(RPC_ClearItem), RpcTarget.Others);
+        if (PhotonNetwork.InRoom && photonView != null)
+           photonView.RPC(nameof(RPC_ClearItem), RpcTarget.Others);
     }
 
     [PunRPC]

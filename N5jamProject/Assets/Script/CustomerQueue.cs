@@ -6,8 +6,7 @@ public class CustomerQueue : MonoBehaviour
 {
     public static CustomerQueue Instance { get; private set; }
 
-    [Header("Shop Owner")]
-    [Tooltip("شماره ActorNumber بازیکنی که این مغازه مال اونه (1 یا 2). اگه 0 باشه برای تست آفلاین همه کار می‌کنه.")]
+    [Header("Shop Ownership")]
     public int ownerActorNumber = 1;
 
     [Header("Refs")]
@@ -17,8 +16,10 @@ public class CustomerQueue : MonoBehaviour
     public List<Transform> queuePositions = new List<Transform>();
 
     [Header("Queue")]
-    public int maxQueueSize = 5;
-    public float spawnInterval = 6f;
+    public int maxQueueSize = 3;
+    public float firstSpawnDelay = 6f;
+    public float spawnInterval = 15f;
+    public float minSpawnInterval = 2.5f;
 
     [Header("Order Generation")]
     [Range(1, 2)] public int minTypes = 1;
@@ -29,33 +30,63 @@ public class CustomerQueue : MonoBehaviour
     List<Customer> customers = new List<Customer>();
     int nextCustomerId = 1;
     float spawnTimer;
+    float spawnBoostMultiplier = 1f;
+    bool isMyShop = false;
 
-    public Customer FrontCustomer => customers.Count > 0 ? customers[0] : null;
+    public Customer FrontCustomer
+    {
+        get
+        {
+            if (customers.Count == 0) return null;
+            Customer first = customers[0];
+            if (first == null) return null;
+            if (first.state == CustomerState.WalkingToExit || first.state == CustomerState.Done)
+                return null;
+            return first;
+        }
+    }
 
     void Awake()
     {
-        // فقط مغازه‌ای که مال بازیکن خودمه Instance می‌شه
-        if (!PhotonNetwork.InRoom || PhotonNetwork.LocalPlayer.ActorNumber == ownerActorNumber || ownerActorNumber == 0)
-        {
+        int localActor = (PhotonNetwork.InRoom && PhotonNetwork.LocalPlayer != null)
+            ? PhotonNetwork.LocalPlayer.ActorNumber
+            : 1;
+
+        isMyShop = (ownerActorNumber == 0 || ownerActorNumber == localActor);
+
+        if (isMyShop)
             Instance = this;
-        }
     }
 
     void Start()
     {
-        spawnTimer = 1f;
-    }
+        if (!isMyShop)
+        {
+            enabled = false;
+            return;
+        }
 
-    bool IsMyShop()
-    {
-        if (!PhotonNetwork.InRoom) return true; // تست آفلاین
-        if (ownerActorNumber == 0) return true;
-        return PhotonNetwork.LocalPlayer.ActorNumber == ownerActorNumber;
+        spawnTimer = firstSpawnDelay;
     }
 
     void Update()
     {
-        if (!IsMyShop()) return;
+        if (!isMyShop) return;
+
+        if (MatchManager.Instance != null && MatchManager.Instance.matchEnded)
+            return;
+
+        // پاکسازی ایمنی اگر مشتری اول به هر دلیلی نابود شده بود
+        if (customers.Count > 0)
+        {
+            Customer first = customers[0];
+            if (first == null || first.state == CustomerState.Done)
+            {
+                customers.RemoveAt(0);
+                RepositionQueue();
+                UpdateFrontCustomer();
+            }
+        }
 
         spawnTimer -= Time.deltaTime;
         int limit = Mathf.Min(maxQueueSize, queuePositions.Count);
@@ -63,15 +94,20 @@ public class CustomerQueue : MonoBehaviour
         if (spawnTimer <= 0f && customers.Count < limit)
         {
             SpawnCustomer();
-            spawnTimer = spawnInterval;
+
+            float interval = spawnInterval / Mathf.Max(1f, spawnBoostMultiplier);
+            spawnTimer = Mathf.Max(minSpawnInterval, interval);
         }
     }
 
     void SpawnCustomer()
     {
-        if (customerPrefabs == null || customerPrefabs.Length == 0 || queuePositions.Count == 0) return;
+        if (customerPrefabs == null || customerPrefabs.Length == 0 || queuePositions.Count == 0)
+            return;
 
         int slot = customers.Count;
+        if (slot >= queuePositions.Count) return;
+
         CustomerOrder order = GenerateRandomOrder();
 
         Vector3 spawnPos = spawnPoint != null
@@ -92,35 +128,69 @@ public class CustomerQueue : MonoBehaviour
 
         c.Initialize(nextCustomerId++, order, spawnPos, path, slot == 0);
         customers.Add(c);
+
+        Debug.Log($"[CustomerQueue] Spawned customer #{c.customerId}, slot={slot}, total={customers.Count}");
     }
 
-    // سرو کردن مشتری اول صف همین مغازه (لوکال)
     public bool ServeFrontCustomer(PizzaType type)
     {
+        if (!isMyShop) return false;
         if (customers.Count == 0) return false;
 
         Customer front = customers[0];
-        if (front == null) { customers.RemoveAt(0); return false; }
-
-        if (!front.NeedsPizza(type))
+        if (front == null)
         {
-            Debug.Log($"Front Customer #{front.customerId} did not order {type}");
+            customers.RemoveAt(0);
+            RepositionQueue();
+            UpdateFrontCustomer();
             return false;
         }
 
-        front.AcceptPizza(type);
-        Debug.Log($"SOLD: {type} to Front Customer #{front.customerId}");
+        if (front.state == CustomerState.WalkingToExit || front.state == CustomerState.Done)
+            return false;
+
+        bool isCorrect = front.NeedsPizza(type);
+
+        if (isCorrect)
+        {
+            front.AcceptPizza(type);
+
+            int basePrice = GetPizzaPrice(type);
+            float elapsed = Time.time - front.spawnTime;
+            int speedBonus = elapsed <= 20f ? 5 : 0;
+            front.moneyEarned += basePrice + speedBonus;
+        }
+        else
+        {
+            front.starPenalty += 3;
+            front.CompleteOneRemainingItem();
+        }
 
         if (front.IsOrderComplete())
         {
-            customers.RemoveAt(0);
+            float timeTaken = Time.time - front.spawnTime;
+            int baseStars = front.CalculateBaseStarsByTime(timeTaken);
+            int finalStars = Mathf.Clamp(baseStars - front.starPenalty, 0, 5);
+
+            if (EconomyManager.Instance != null)
+                EconomyManager.Instance.AddCustomerReview(finalStars, front.moneyEarned);
 
             Vector3 exitPos = exitPoint != null
                 ? exitPoint.position
                 : transform.position + Vector3.forward * 5f;
 
-            front.Leave(exitPos);
-            RepositionQueue();
+            Customer leavingCustomer = front;
+
+            // 🆕 به محض اینکه مشتری شروع به راه افتادن به سمت خروج کرد، از صف حذفش کن تا بعدی جلو بیاد
+            leavingCustomer.Leave(exitPos, () =>
+            {
+                if (leavingCustomer != null && customers.Contains(leavingCustomer))
+                {
+                    customers.Remove(leavingCustomer);
+                    RepositionQueue();
+                    UpdateFrontCustomer();
+                }
+            });
         }
 
         return true;
@@ -130,9 +200,41 @@ public class CustomerQueue : MonoBehaviour
     {
         for (int i = 0; i < customers.Count; i++)
         {
+            if (customers[i] == null) continue;
             if (i >= queuePositions.Count || queuePositions[i] == null) continue;
-            customers[i].GoToQueuePosition(queuePositions[i].position, i == 0);
+
+            bool isFront = (i == 0);
+            customers[i].GoToQueuePosition(queuePositions[i].position, isFront);
         }
+    }
+
+    void UpdateFrontCustomer()
+    {
+        if (customers.Count > 0 && customers[0] != null)
+        {
+            if (customers[0].state != CustomerState.WalkingToExit &&
+                customers[0].state != CustomerState.Done)
+            {
+                customers[0].SetBeingServed();
+            }
+        }
+    }
+
+    int GetPizzaPrice(PizzaType type) => type switch
+    {
+        PizzaType.Marinara => 8,
+        PizzaType.Margherita => 10,
+        PizzaType.Pepperoni => 14,
+        PizzaType.Funghi => 14,
+        PizzaType.PepperoniMushroom => 20,
+        PizzaType.Vegetariana => 22,
+        PizzaType.Seafood => 28,
+        _ => 0
+    };
+
+    public void ApplySpawnBoost(float multiplier)
+    {
+        spawnBoostMultiplier = Mathf.Max(1f, multiplier);
     }
 
     CustomerOrder GenerateRandomOrder()

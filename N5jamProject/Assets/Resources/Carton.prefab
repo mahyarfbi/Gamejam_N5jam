@@ -352,6 +352,7 @@ GameObject:
   - component: {fileID: 8533584130111882510}
   - component: {fileID: -6498367359804274490}
   - component: {fileID: -4232622377283422537}
+  - component: {fileID: 2780243589544489597}
   m_Layer: 3
   m_Name: Carton
   m_TagString: Untagged
@@ -462,7 +463,8 @@ MonoBehaviour:
   Synchronization: 3
   OwnershipTransfer: 0
   observableSearch: 2
-  ObservedComponents: []
+  ObservedComponents:
+  - {fileID: -4232622377283422537}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
@@ -479,6 +481,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemNetworkSyncRPC
   lerpSpeed: 18
+--- !u!114 &2780243589544489597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2185315276827029993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd9e2ed95c3b495448bf3c8ea1873d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PizzaCarton
+  acceptOnlyCooked: 0
 --- !u!1 &2228043577484200665
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,11 +10,12 @@ public class CustomerOrderPanel : MonoBehaviour
     public TMP_Text orderText;
 
     [Header("Range")]
-     Transform player;
+    public Transform player;
     public float showDistance = 10f;
 
     void Awake()
     {
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
     }
 
@@ -25,11 +26,11 @@ public class CustomerOrderPanel : MonoBehaviour
 
     void Update()
     {
-        // اگر پلیر ست نشده بود پیدا کن
+        // 🆕 پیدا کردن خودکار بازیکن اگر در Inspector وصل نشده
         if (player == null)
         {
-            var p = FindAnyObjectByType<PlayerPicks>();
-            if (p != null) player = p.transform;
+            var picks = FindObjectOfType<PlayerPicks>();
+            if (picks != null) player = picks.transform;
         }
 
         if (player == null || CustomerQueue.Instance == null) return;
@@ -38,21 +39,31 @@ public class CustomerOrderPanel : MonoBehaviour
 
         if (front == null)
         {
-            if (panelRoot != null && panelRoot.activeSelf) panelRoot.SetActive(false);
+            ClosePanel();
             return;
         }
 
         float dist = Vector3.Distance(player.position, front.transform.position);
+        Debug.Log($"[OrderPanel] Dist to FrontCustomer #{front.customerId} = {dist:F2}");
 
         if (dist <= showDistance)
-        {
-            if (panelRoot != null && !panelRoot.activeSelf) panelRoot.SetActive(true);
-            RefreshText(front);
-        }
+            OpenPanel(front);
         else
-        {
-            if (panelRoot != null && panelRoot.activeSelf) panelRoot.SetActive(false);
-        }
+            ClosePanel();
+    }
+
+    void OpenPanel(Customer customer)
+    {
+        if (panelRoot != null && !panelRoot.activeSelf)
+            panelRoot.SetActive(true);
+
+        RefreshText(customer);
+    }
+
+    void ClosePanel()
+    {
+        if (panelRoot != null && panelRoot.activeSelf)
+            panelRoot.SetActive(false);
     }
 
     void RefreshText(Customer customer)

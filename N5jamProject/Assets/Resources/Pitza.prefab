@@ -14201,6 +14201,7 @@ GameObject:
   - component: {fileID: 216482724579544532}
   - component: {fileID: 779719200136349317}
   - component: {fileID: 3338234061627183932}
+  - component: {fileID: 3735737586093095136}
   m_Layer: 3
   m_Name: Pitza
   m_TagString: Untagged
@@ -14305,9 +14306,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4351c6a9ed2d8aa419ef3f51f9423863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CookableItem
-  rawTint: {r: 1, g: 1, b: 1, a: 1}
+  rawTint: {r: 0.8301887, g: 0.7840134, b: 0.55998576, a: 1}
   cookedTint: {r: 0.85, g: 0.6, b: 0.3, a: 1}
   burntTint: {r: 0.15, g: 0.1, b: 0.05, a: 1}
+  targetMaterial: {fileID: 2100000, guid: adced9738298775409ae42b60434914a, type: 2}
 --- !u!114 &779719200136349317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14327,7 +14329,7 @@ MonoBehaviour:
   OwnershipTransfer: 0
   observableSearch: 2
   ObservedComponents:
-  - {fileID: 0}
+  - {fileID: 3338234061627183932}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
@@ -14344,6 +14346,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemNetworkSyncRPC
   lerpSpeed: 18
+--- !u!65 &3735737586093095136
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4601988917457323375}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4621562208101612626
 GameObject:
   m_ObjectHideFlags: 0

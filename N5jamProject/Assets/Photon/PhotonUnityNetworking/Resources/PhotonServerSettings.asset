@@ -49,6 +49,8 @@ MonoBehaviour:
   - RPC_DeclareWinner
   - RPC_UpdateRivalDebt
   - RPC_SetHeldState
+  - RPC_ReceiveRivalStats
+  - RPC_SyncPromoLevel
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

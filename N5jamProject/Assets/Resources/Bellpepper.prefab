@@ -197,7 +197,6 @@ MonoBehaviour:
   OwnershipTransfer: 0
   observableSearch: 2
   ObservedComponents:
-  - {fileID: 0}
   - {fileID: 2634276591266577434}
   sceneViewId: 0
   InstantiationId: 0
