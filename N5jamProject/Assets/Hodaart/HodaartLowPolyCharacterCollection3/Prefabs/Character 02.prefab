@@ -360,6 +360,8 @@ GameObject:
   - component: {fileID: 3686133611757754348}
   - component: {fileID: 8414602250690161580}
   - component: {fileID: 6401374489346913185}
+  - component: {fileID: 2918594826076356153}
+  - component: {fileID: 622345678524578569}
   m_Layer: 3
   m_Name: Character 02
   m_TagString: Untagged
@@ -421,14 +423,21 @@ MonoBehaviour:
   customerId: 0
   order:
     items: []
-  orderText: {fileID: 986184115820112308, guid: 4ba5361f2036e9d4b8096ec2b9856018, type: 3}
+  orderText: {fileID: 7187657463120261864, guid: 08f606ae238eefc46a81976fddb135f3, type: 3}
   state: 0
+  isLeaving: 0
+  reviewGiven: 0
   moveSpeed: 2
   rotationSpeed: 8
+  timerStarted: 0
   visualRoot: {fileID: 908656132888497977}
   visualForwardFixEuler: {x: 0, y: 0, z: 0}
   animator: {fileID: 3686133611757754348}
   greetingDuration: 1.2
+  spawnTime: 0
+  starPenalty: 0
+  moneyEarned: 0
+  isFrontCustomer: 0
 --- !u!65 &6401374489346913185
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -450,6 +459,41 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.76531076, y: 2.4627128, z: 0.6556042}
   m_Center: {x: -0.056794062, y: 0.7313564, z: -0.17219782}
+--- !u!114 &2918594826076356153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597729359011672831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 0
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
+--- !u!114 &622345678524578569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597729359011672831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2732476670c27b47a7f30e8bb47e5ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemNetworkSyncRPC
+  lerpSpeed: 10
 --- !u!1 &2201150377430427594
 GameObject:
   m_ObjectHideFlags: 0

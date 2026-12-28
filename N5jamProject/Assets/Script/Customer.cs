@@ -18,7 +18,8 @@ public class Customer : MonoBehaviour
     public CustomerOrder order = new CustomerOrder();
     public TMP_Text orderText;
     public CustomerState state = CustomerState.WalkingToQueue;
-
+    public bool isLeaving = false;
+    public bool reviewGiven = false;
     [Header("Movement")]
     public float moveSpeed = 2f;
     public float rotationSpeed = 12f;
@@ -48,7 +49,8 @@ public class Customer : MonoBehaviour
     bool hasTarget => currentWaypointIndex < waypoints.Count;
 
     Dictionary<PizzaType, int> remaining = new Dictionary<PizzaType, int>();
-
+    public int GetRemainingCount(PizzaType type)
+    => remaining.TryGetValue(type, out int left) ? left : 0;
     void Awake()
     {
         if (animator == null)
@@ -135,6 +137,12 @@ public class Customer : MonoBehaviour
 
     public void Initialize(int id, CustomerOrder newOrder, Vector3 spawnPos, List<Vector3> path, bool front)
     {
+        timerStarted = false;
+        spawnTime = 0f;
+        starPenalty = 0;
+        moneyEarned = 0;
+        isLeaving = false;  
+        reviewGiven = false;
         customerId = id;
         order = newOrder;
         transform.position = spawnPos;
@@ -216,6 +224,9 @@ public class Customer : MonoBehaviour
     // 🆕 اضافه شدن کالبک اختیاری
     public void Leave(Vector3 exitPos, System.Action onWalkingOut = null)
     {
+        if (isLeaving) return;
+        isLeaving = true; // 🆕
+
         isFrontCustomer = false;
         SetWalkingAnim(false);
         SetHappyWalkAnim(false);

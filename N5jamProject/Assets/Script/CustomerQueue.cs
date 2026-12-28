@@ -40,7 +40,7 @@ public class CustomerQueue : MonoBehaviour
             if (customers.Count == 0) return null;
             Customer first = customers[0];
             if (first == null) return null;
-            if (first.state == CustomerState.WalkingToExit || first.state == CustomerState.Done)
+            if (first.isLeaving || first.state == CustomerState.WalkingToExit || first.state == CustomerState.Done)
                 return null;
             return first;
         }
@@ -145,7 +145,8 @@ public class CustomerQueue : MonoBehaviour
             UpdateFrontCustomer();
             return false;
         }
-
+        if (front.isLeaving || front.reviewGiven)
+            return false;
         if (front.state == CustomerState.WalkingToExit || front.state == CustomerState.Done)
             return false;
 
@@ -168,6 +169,9 @@ public class CustomerQueue : MonoBehaviour
 
         if (front.IsOrderComplete())
         {
+            if (front.reviewGiven) return true; // 🆕 جلوگیری از ثبت دوباره
+            front.reviewGiven = true;           // 🆕
+
             float timeTaken = Time.time - front.spawnTime;
             int baseStars = front.CalculateBaseStarsByTime(timeTaken);
             int finalStars = Mathf.Clamp(baseStars - front.starPenalty, 0, 5);
@@ -181,7 +185,6 @@ public class CustomerQueue : MonoBehaviour
 
             Customer leavingCustomer = front;
 
-            // 🆕 به محض اینکه مشتری شروع به راه افتادن به سمت خروج کرد، از صف حذفش کن تا بعدی جلو بیاد
             leavingCustomer.Leave(exitPos, () =>
             {
                 if (leavingCustomer != null && customers.Contains(leavingCustomer))

@@ -22,13 +22,16 @@ public class PlayerPicks : MonoBehaviour
     PlayerHandVisual handVisual;
     GameObject holdingItem;
      GameObject UnpackingPanel;
+     GameObject PitzaNotCoockedPanel;
     // 🆕 آنلاین هستیم یا آفلاین تست می‌کنیم
     bool IsOnline => PhotonNetwork.InRoom && PhotonNetwork.IsConnected;
 
     private void Start()
     {
+        PitzaNotCoockedPanel = GameObject.Find("PitzaNotCoockedAlarm");
         UnpackingPanel = GameObject.Find("CartonePitzaAlarm");
         UnpackingPanel.SetActive(false);
+        PitzaNotCoockedPanel.SetActive(false);
         interactPanel = GameObject.Find("Item Interaction Panel");
         if (interactPanel == null)
             interactPanel = GameObject.Find("InteractionPanel");
@@ -122,6 +125,8 @@ public class PlayerPicks : MonoBehaviour
 
     void DisablePhysicsAndColliders(GameObject item)
     {
+        if (item == null) return;
+
         foreach (var rb in item.GetComponentsInChildren<Rigidbody>(true))
         {
             rb.isKinematic = true;
@@ -145,7 +150,7 @@ public class PlayerPicks : MonoBehaviour
         foreach (var col in item.GetComponentsInChildren<Collider>(true))
             col.enabled = true;
     }
-
+  
     void PlaceInCarton(PizzaCarton carton)
     {
         CookableItem cookable = holdingItem.GetComponent<CookableItem>();
@@ -155,12 +160,20 @@ public class PlayerPicks : MonoBehaviour
             return;
         }
 
-        if (!carton.CanReceive(cookable)) return;
+        if (!carton.CanReceive(cookable))
+        {
+            StartCoroutine(enum_Packing(PitzaNotCoockedPanel));
+            return;
+        }
 
-        carton.ReceivePizza(cookable);
+            carton.ReceivePizza(cookable);
 
         for (int i = 0; i < cookable.transform.childCount - 1; i++)
             cookable.gameObject.transform.GetChild(i).gameObject.SetActive(false);
+
+        // 🆕 بسیار مهم: بعد از اضافه شدن کارتن، کالایدرها و فیزیک همه فرزندان را خاموش کن
+        // تا Raycast دوربین به خود کارتنِ دست نخوره و به مشتری بخوره
+        DisablePhysicsAndColliders(holdingItem);
 
         ShowHandVisual();
         PlayItemSound();
@@ -173,21 +186,17 @@ public class PlayerPicks : MonoBehaviour
 
         if (cookable.CurrentState != PizzaState.Cooked)
         {
+            StartCoroutine(enum_Packing(PitzaNotCoockedPanel));
             Debug.Log("Pizza is not cooked");
             return;
         }
 
         if (!cookable.IdentifiedType.HasValue)
         {
-            StartCoroutine(enum_Packing());
+            StartCoroutine(enum_Packing(UnpackingPanel));
             return;
         }
-        IEnumerator enum_Packing()
-        {
-            UnpackingPanel.SetActive(true);
-            yield return new WaitForSeconds(2);
-            UnpackingPanel.SetActive(false);
-        }
+    
         PizzaType type = cookable.IdentifiedType.Value;
 
         if (CustomerQueue.Instance == null) return;
@@ -206,7 +215,12 @@ public class PlayerPicks : MonoBehaviour
         if (CustomerOrderPanel.Instance != null)
             CustomerOrderPanel.Instance.RefreshIfShowing(CustomerQueue.Instance.FrontCustomer);
     }
-
+    public IEnumerator enum_Packing(GameObject ga)
+    {
+        ga.SetActive(true);
+        yield return new WaitForSeconds(2);
+        ga.SetActive(false);
+    }
     void TakePizzaFromTray(PizzaTray tray)
     {
         GameObject dough = TakeDough(tray);
