@@ -32,7 +32,7 @@ public class PlayerPicks : MonoBehaviour
         UnpackingPanel = GameObject.Find("CartonePitzaAlarm");
         UnpackingPanel.SetActive(false);
         PitzaNotCoockedPanel.SetActive(false);
-        interactPanel = GameObject.Find("Item Interaction Panel");
+      //
         if (interactPanel == null)
             interactPanel = GameObject.Find("InteractionPanel");
 

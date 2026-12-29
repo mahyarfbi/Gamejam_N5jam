@@ -9120,12 +9120,12 @@ MonoBehaviour:
   waitingRoomPanel: {fileID: 0}
   preMadeRows:
   - {fileID: 936259461}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  contentParent: {fileID: 0}
-  lobbyCodeInput: {fileID: 0}
+  - {fileID: 1716906999}
+  - {fileID: 1821548086}
+  - {fileID: 1519518529}
+  - {fileID: 2073706613}
+  contentParent: {fileID: 1484655339}
+  lobbyCodeInput: {fileID: 912392369}
   searchButton: {fileID: 595655627}
   refreshButton: {fileID: 1133926713}
 --- !u!1 &2070538110

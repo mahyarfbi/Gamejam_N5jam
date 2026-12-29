@@ -1,41 +1,79 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CustomerWaitTimerUI : MonoBehaviour
 {
-    public TMP_Text timerText;
+    [Header("Refs")]
+    public GameObject panelRoot;          // اختیاری: کل پنل نوار صبر
+    public Image patienceFillImage;       // عکس نوار که Type=Filled است
+    public TMP_Text timerText;            // اختیاری: متن ثانیه
 
-    [Header("Display Mode")]
-    [Tooltip("اگر تیک بزنی به‌جای زمان گذشته، زمان باقی‌مانده تا maxWaitTime رو نشون می‌ده")]
-    public bool showCountdown = false;
-    public float maxWaitTime = 60f;
+    [Header("Colors")]
+    public Color fullColor = Color.green;
+    public Color midColor = Color.yellow;
+    public Color lowColor = Color.red;
+
+    void Start()
+    {
+        if (patienceFillImage != null)
+        {
+            patienceFillImage.type = Image.Type.Filled;
+            patienceFillImage.fillMethod = Image.FillMethod.Horizontal;
+            patienceFillImage.fillOrigin = (int)Image.OriginHorizontal.Left;
+        }
+
+        if (panelRoot != null)
+            panelRoot.SetActive(false);
+    }
 
     void Update()
     {
-        if (timerText == null || CustomerQueue.Instance == null) return;
-
-        Customer front = CustomerQueue.Instance.FrontCustomer;
-
-        // اگه مشتری اول صف نیست یا تایمرش هنوز شروع نشده (به پوینت ۱ نرسیده)
-        if (front == null || !front.timerStarted)
+        if (CustomerQueue.Instance == null)
         {
-            timerText.text = "";
+            HideBar();
             return;
         }
 
+        Customer front = CustomerQueue.Instance.FrontCustomer;
+
+        if (front == null || !front.timerStarted)
+        {
+            HideBar();
+            return;
+        }
+
+        if (panelRoot != null)
+            panelRoot.SetActive(true);
+
+        float maxWait = CustomerQueue.Instance.maxWaitTime;
         float elapsed = Time.time - front.spawnTime;
-        float displayTime = showCountdown ? Mathf.Max(0f, maxWaitTime - elapsed) : elapsed;
+        float remainingRatio = Mathf.Clamp01(1f - (elapsed / maxWait));
 
-        timerText.text = $"{displayTime:F1}s";
+        if (patienceFillImage != null)
+        {
+            patienceFillImage.fillAmount = remainingRatio;
 
-        // تغییر رنگ بر اساس کیفیت زمان (مطابق CalculateBaseStarsByTime)
-        if (elapsed <= 15f)
-            timerText.color = Color.green;
-        else if (elapsed <= 25f)
-            timerText.color = Color.yellow;
-        else if (elapsed <= 35f)
-            timerText.color = new Color(1f, 0.5f, 0f); // نارنجی
-        else
-            timerText.color = Color.red;
+            // تغییر رنگ نرم از سبز -> زرد -> قرمز
+            if (remainingRatio > 0.5f)
+                patienceFillImage.color = Color.Lerp(midColor, fullColor, (remainingRatio - 0.5f) * 2f);
+            else
+                patienceFillImage.color = Color.Lerp(lowColor, midColor, remainingRatio * 2f);
+        }
+
+        if (timerText != null)
+        {
+            float remainingSeconds = Mathf.Max(0f, maxWait - elapsed);
+            timerText.text = $"{Mathf.CeilToInt(remainingSeconds)}s";
+        }
+    }
+
+    void HideBar()
+    {
+        if (patienceFillImage != null)
+            patienceFillImage.fillAmount = 0f;
+
+        if (panelRoot != null)
+            panelRoot.SetActive(false);
     }
 }

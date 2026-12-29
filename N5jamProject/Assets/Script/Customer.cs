@@ -128,10 +128,11 @@ public class Customer : MonoBehaviour
 
     public int CalculateBaseStarsByTime(float timeTaken)
     {
-        if (timeTaken <= 20) return 5;
-        if (timeTaken <= 30) return 4;
-        if (timeTaken <= 40) return 3;
-        if (timeTaken <= 60) return 2;
+        if (timeTaken > 120f) return 0;
+        if (timeTaken <= 20f) return 5;
+        if (timeTaken <= 30f) return 4;
+        if (timeTaken <= 40f) return 3;
+        if (timeTaken <= 60f) return 2;
         return 1;
     }
 

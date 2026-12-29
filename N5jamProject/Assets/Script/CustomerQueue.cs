@@ -21,6 +21,10 @@ public class CustomerQueue : MonoBehaviour
     public float spawnInterval = 15f;
     public float minSpawnInterval = 2.5f;
 
+    [Header("Patience")]
+    [Tooltip("حداکثر زمان انتظار مشتری در صف اول (ثانیه). بعد از این زمان با 0 ستاره می‌رود.")]
+    public float maxWaitTime = 120f; // 2 دقیقه
+
     [Header("Order Generation")]
     [Range(1, 2)] public int minTypes = 1;
     [Range(1, 2)] public int maxTypes = 2;
@@ -76,18 +80,29 @@ public class CustomerQueue : MonoBehaviour
         if (MatchManager.Instance != null && MatchManager.Instance.matchEnded)
             return;
 
-        // پاکسازی ایمنی اگر مشتری اول به هر دلیلی نابود شده بود
+        // 🆕 بررسی و پاکسازی مشتری اول (نابود شده یا Done)
         if (customers.Count > 0)
         {
             Customer first = customers[0];
+
             if (first == null || first.state == CustomerState.Done)
             {
                 customers.RemoveAt(0);
                 RepositionQueue();
                 UpdateFrontCustomer();
             }
+            else if (!first.isLeaving && first.state == CustomerState.BeingServed && first.timerStarted)
+            {
+                // 🆕 چک کردن اتمام صبر ۲ دقیقه‌ای
+                float waited = Time.time - first.spawnTime;
+                if (waited >= maxWaitTime)
+                {
+                    TimeoutCustomer(first);
+                }
+            }
         }
 
+        // اسپاون مشتری جدید
         spawnTimer -= Time.deltaTime;
         int limit = Mathf.Min(maxQueueSize, queuePositions.Count);
 
@@ -98,6 +113,38 @@ public class CustomerQueue : MonoBehaviour
             float interval = spawnInterval / Mathf.Max(1f, spawnBoostMultiplier);
             spawnTimer = Mathf.Max(minSpawnInterval, interval);
         }
+    }
+
+    // 🆕 اخراج مشتری به خاطر صبر زیاد (0 ستاره، 0 پول)
+    void TimeoutCustomer(Customer front)
+    {
+        if (front == null || front.reviewGiven || front.isLeaving) return;
+
+        front.reviewGiven = true;
+
+        if (EconomyManager.Instance != null)
+            EconomyManager.Instance.AddCustomerReview(0, 0);
+
+        if (CustomerReviewPopup.Instance != null)
+            CustomerReviewPopup.Instance.ShowReview(0);
+
+        Debug.Log($"[CustomerQueue] Customer #{front.customerId} TIMED OUT after {Time.time - front.spawnTime:F1}s -> 0 stars");
+
+        Vector3 exitPos = exitPoint != null
+            ? exitPoint.position
+            : transform.position + Vector3.forward * 5f;
+
+        Customer leavingCustomer = front;
+
+        leavingCustomer.Leave(exitPos, () =>
+        {
+            if (leavingCustomer != null && customers.Contains(leavingCustomer))
+            {
+                customers.Remove(leavingCustomer);
+                RepositionQueue();
+                UpdateFrontCustomer();
+            }
+        });
     }
 
     void SpawnCustomer()
@@ -145,9 +192,9 @@ public class CustomerQueue : MonoBehaviour
             UpdateFrontCustomer();
             return false;
         }
-        if (front.isLeaving || front.reviewGiven)
-            return false;
-        if (front.state == CustomerState.WalkingToExit || front.state == CustomerState.Done)
+
+        if (front.isLeaving || front.reviewGiven ||
+            front.state == CustomerState.WalkingToExit || front.state == CustomerState.Done)
             return false;
 
         bool isCorrect = front.NeedsPizza(type);
@@ -169,8 +216,8 @@ public class CustomerQueue : MonoBehaviour
 
         if (front.IsOrderComplete())
         {
-            if (front.reviewGiven) return true; // 🆕 جلوگیری از ثبت دوباره
-            front.reviewGiven = true;           // 🆕
+            if (front.reviewGiven) return true;
+            front.reviewGiven = true;
 
             float timeTaken = Time.time - front.spawnTime;
             int baseStars = front.CalculateBaseStarsByTime(timeTaken);
@@ -178,6 +225,9 @@ public class CustomerQueue : MonoBehaviour
 
             if (EconomyManager.Instance != null)
                 EconomyManager.Instance.AddCustomerReview(finalStars, front.moneyEarned);
+
+            if (CustomerReviewPopup.Instance != null)
+                CustomerReviewPopup.Instance.ShowReview(finalStars);
 
             Vector3 exitPos = exitPoint != null
                 ? exitPoint.position
@@ -215,7 +265,8 @@ public class CustomerQueue : MonoBehaviour
     {
         if (customers.Count > 0 && customers[0] != null)
         {
-            if (customers[0].state != CustomerState.WalkingToExit &&
+            if (!customers[0].isLeaving &&
+                customers[0].state != CustomerState.WalkingToExit &&
                 customers[0].state != CustomerState.Done)
             {
                 customers[0].SetBeingServed();
