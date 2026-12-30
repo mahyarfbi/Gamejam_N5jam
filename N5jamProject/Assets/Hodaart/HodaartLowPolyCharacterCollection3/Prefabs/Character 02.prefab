@@ -363,7 +363,6 @@ GameObject:
   - component: {fileID: 2918594826076356153}
   - component: {fileID: 622345678524578569}
   - component: {fileID: -2912633285610554526}
-  - component: {fileID: -3289653054924127038}
   - component: {fileID: 4774886224115686450}
   m_Layer: 3
   m_Name: Character 02
@@ -484,6 +483,8 @@ MonoBehaviour:
   observableSearch: 2
   ObservedComponents:
   - {fileID: 622345678524578569}
+  - {fileID: 4774886224115686450}
+  - {fileID: 0}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
@@ -597,22 +598,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &-3289653054924127038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1597729359011672831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
-  m_SynchronizePosition: 1
-  m_SynchronizeRotation: 1
-  m_SynchronizeScale: 0
-  m_UseLocal: 1
 --- !u!114 &4774886224115686450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -627,8 +612,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
   ShowLayerWeightsInspector: 1
   ShowParameterInspector: 1
-  m_SynchronizeParameters: []
-  m_SynchronizeLayers: []
+  m_SynchronizeParameters:
+  - Type: 4
+    SynchronizeType: 2
+    Name: Walking
+  - Type: 4
+    SynchronizeType: 0
+    Name: Running
+  - Type: 9
+    SynchronizeType: 0
+    Name: Jump
+  - Type: 4
+    SynchronizeType: 0
+    Name: Dance 1
+  - Type: 4
+    SynchronizeType: 0
+    Name: Dance 2
+  - Type: 4
+    SynchronizeType: 0
+    Name: Happy Walk
+  - Type: 9
+    SynchronizeType: 0
+    Name: Greeting
+  m_SynchronizeLayers:
+  - SynchronizeType: 0
+    LayerIndex: 0
 --- !u!1 &2201150377430427594
 GameObject:
   m_ObjectHideFlags: 0

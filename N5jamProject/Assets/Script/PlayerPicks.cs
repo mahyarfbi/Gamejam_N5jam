@@ -28,7 +28,7 @@ public class PlayerPicks : MonoBehaviour
     public GameObject unpackingPanel;
     // 🆕 آنلاین هستیم یا آفلاین تست می‌کنیم
     bool IsOnline => PhotonNetwork.InRoom && PhotonNetwork.IsConnected;
-
+  
     private void Start()
     {
       
@@ -36,11 +36,8 @@ public class PlayerPicks : MonoBehaviour
         audio = GetComponent<AudioSource>();
         handVisual = GetComponent<PlayerHandVisual>();
         interactPanel = GameObject.Find("Item Interaction Panel");
-
-        //
         if (interactPanel == null)
             interactPanel = GameObject.Find("InteractionPanel");
-    
         handVisual = GetComponent<PlayerHandVisual>();
         audio = GetComponent<AudioSource>();
         if (audio == null) audio = GetComponentInChildren<AudioSource>();
@@ -77,19 +74,41 @@ public class PlayerPicks : MonoBehaviour
 
     void Update()
     {
-        // 🆕 فقط آنلاین چک مالکیت؛ آفلاین همیشه اجازه بده
-        if (IsOnline && pv != null && !pv.IsMine) return;
+        void Update()
+        {
+            if (pv == null) pv = GetComponent<PhotonView>();
+            if (pv != null && !pv.IsMine) return;
 
-        CheckUI();
-        if (Input.GetKeyDown(KeyCode.E))
-            Interact();
+            if (PromotionUI.Instance != null && PromotionUI.Instance.IsOpen)
+            {
+                if (Input.GetKeyDown(KeyCode.E))
+                    PromotionUI.Instance.Close();
+                return;
+            }
+
+            CheckUI();
+            if (Input.GetKeyDown(KeyCode.E))
+                Interact();
+        }
     }
 
     void CheckUI()
     {
-        if (interactPanel == null || playerCamera == null) return;
+        if (pv != null && !pv.IsMine) return;
+        if (playerCamera == null) return;
+
+        // 🆕 تلاش مجدد برای پیدا کردن پنل وقتی GameUI بعد از کات‌سین فعال شد
+        if (interactPanel == null)
+        {
+            interactPanel = GameObject.Find("Item Interaction Panel");
+            if (interactPanel == null)
+                interactPanel = GameObject.Find("InteractionPanel");
+            if (interactPanel == null)
+                return;
+        }
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+
         if (Physics.Raycast(ray, out RaycastHit hit, uiDistance, interactMask))
             interactPanel.SetActive(true);
         else

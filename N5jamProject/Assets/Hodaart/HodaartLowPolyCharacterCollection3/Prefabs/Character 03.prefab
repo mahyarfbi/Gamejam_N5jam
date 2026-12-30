@@ -1120,7 +1120,6 @@ GameObject:
   - component: {fileID: 5688106460229292592}
   - component: {fileID: 6461818949859993707}
   - component: {fileID: -1573749763495063710}
-  - component: {fileID: -6460615788206117691}
   - component: {fileID: -4172129692789804464}
   m_Layer: 3
   m_Name: Character 03
@@ -1239,7 +1238,10 @@ MonoBehaviour:
   Synchronization: 3
   OwnershipTransfer: 0
   observableSearch: 2
-  ObservedComponents: []
+  ObservedComponents:
+  - {fileID: 6461818949859993707}
+  - {fileID: -4172129692789804464}
+  - {fileID: 0}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
@@ -1353,22 +1355,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &-6460615788206117691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6415561937286359620}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
-  m_SynchronizePosition: 1
-  m_SynchronizeRotation: 1
-  m_SynchronizeScale: 0
-  m_UseLocal: 1
 --- !u!114 &-4172129692789804464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1383,8 +1369,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
   ShowLayerWeightsInspector: 1
   ShowParameterInspector: 1
-  m_SynchronizeParameters: []
-  m_SynchronizeLayers: []
+  m_SynchronizeParameters:
+  - Type: 4
+    SynchronizeType: 2
+    Name: Walking
+  - Type: 4
+    SynchronizeType: 0
+    Name: Running
+  - Type: 9
+    SynchronizeType: 0
+    Name: Jump
+  - Type: 4
+    SynchronizeType: 0
+    Name: Dance 1
+  - Type: 4
+    SynchronizeType: 0
+    Name: Dance 2
+  - Type: 4
+    SynchronizeType: 0
+    Name: Happy Walk
+  - Type: 9
+    SynchronizeType: 0
+    Name: Greeting
+  m_SynchronizeLayers:
+  - SynchronizeType: 0
+    LayerIndex: 0
 --- !u!1 &6517018304040705117
 GameObject:
   m_ObjectHideFlags: 0

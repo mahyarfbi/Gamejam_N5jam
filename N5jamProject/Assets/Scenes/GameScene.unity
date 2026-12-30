@@ -2191,6 +2191,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 120074493}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &130518221
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 130518223}
+  - component: {fileID: 130518222}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &130518222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130518221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff8d8c9d8292e2a47a556ed8eac43353, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  bgmAudioSource: {fileID: 805503251}
+  endGameClip: {fileID: 8300000, guid: 7c75fb013aec33f4081127ef875ed01c, type: 3}
+--- !u!4 &130518223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130518221}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 60.39455, y: 13.11784, z: -68.93586}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &132573206 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2814726149116926100, guid: 3d42425870c1d764eb8b070bc13bb640, type: 3}
@@ -8983,7 +9029,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e362e651e0f10344ad69ec3545d4105, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchManager
-  matchDuration: 180
+  matchDuration: 130
   remainingTime: 0
   matchEnded: 0
 --- !u!4 &524020715
@@ -10237,7 +10283,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &590213972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11420,6 +11466,7 @@ MonoBehaviour:
   spawnPoints:
   - {fileID: 1026662827}
   - {fileID: 45502673}
+  menuSceneName: MenuScene
 --- !u!4 &668847466
 Transform:
   m_ObjectHideFlags: 0
@@ -18598,7 +18645,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1299.4, y: -140.4}
+  m_AnchoredPosition: {x: 1299.4, y: 234}
   m_SizeDelta: {x: 245.4, y: 114.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1095934112
@@ -68302,3 +68349,4 @@ SceneRoots:
   - {fileID: 909296644}
   - {fileID: 1269544057}
   - {fileID: 1781569637}
+  - {fileID: 130518223}
