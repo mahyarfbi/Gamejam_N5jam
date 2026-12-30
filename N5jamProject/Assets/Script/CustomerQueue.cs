@@ -32,7 +32,8 @@ public class CustomerQueue : MonoBehaviour
     [Range(1, 2)] public int maxTypes = 2;
     [Range(1, 2)] public int minQtyPerType = 1;
     [Range(1, 2)] public int maxQtyPerType = 2;
-
+    [Header("Exit")]
+    public List<Transform> exitWaypoints = new List<Transform>();
     List<Customer> customers = new List<Customer>();
     int nextCustomerId = 1;
     float spawnTimer;
@@ -51,7 +52,26 @@ public class CustomerQueue : MonoBehaviour
             return first;
         }
     }
+    List<Vector3> BuildExitPath()
+    {
+        List<Vector3> path = new List<Vector3>();
 
+        if (exitWaypoints != null)
+        {
+            foreach (var wp in exitWaypoints)
+            {
+                if (wp != null)
+                    path.Add(wp.position);
+            }
+        }
+
+        if (exitPoint != null)
+            path.Add(exitPoint.position);
+        else if (path.Count == 0)
+            path.Add(transform.position + Vector3.forward * 5f);
+
+        return path;
+    }
     void Awake()
     {
         int localActor = (PhotonNetwork.InRoom && PhotonNetwork.LocalPlayer != null)
@@ -146,17 +166,19 @@ public class CustomerQueue : MonoBehaviour
             ? exitPoint.position
             : transform.position + Vector3.forward * 5f;
 
+        List<Vector3> exitPath = BuildExitPath();
+
         Customer leavingCustomer = front;
 
-       leavingCustomer.Leave(exitPos, () =>
-{
-    if (leavingCustomer != null && customers.Contains(leavingCustomer))
-    {
-        customers.Remove(leavingCustomer);
-        RepositionQueue();
-        UpdateFrontCustomer();
-    }
-}, false); // 🆕 موقع تایم‌اوت صدای دینگ پخش نشه
+        leavingCustomer.Leave(exitPath, () =>
+        {
+            if (leavingCustomer != null && customers.Contains(leavingCustomer))
+            {
+                customers.Remove(leavingCustomer);
+                RepositionQueue();
+                UpdateFrontCustomer();
+            }
+        }, false);
     }
 
     void SpawnCustomer()
@@ -245,9 +267,11 @@ public class CustomerQueue : MonoBehaviour
                 ? exitPoint.position
                 : transform.position + Vector3.forward * 5f;
 
+            List<Vector3> exitPath = BuildExitPath();
+
             Customer leavingCustomer = front;
 
-            leavingCustomer.Leave(exitPos, () =>
+            leavingCustomer.Leave(exitPath, () =>
             {
                 if (leavingCustomer != null && customers.Contains(leavingCustomer))
                 {

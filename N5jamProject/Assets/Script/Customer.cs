@@ -16,6 +16,7 @@ public enum CustomerState
 public class Customer : MonoBehaviour
 {
     [Header("Audio")]
+    private List<Vector3> pendingExitPath = new List<Vector3>();
     public AudioSource audioSource;
     public AudioClip orderCompleteClip;
     public int customerId;
@@ -230,7 +231,7 @@ public class Customer : MonoBehaviour
     }
 
     // 🆕 اضافه شدن کالبک اختیاری
-    public void Leave(Vector3 exitPos, System.Action onWalkingOut = null, bool playCompleteSound = true)
+    public void Leave(List<Vector3> exitPath, System.Action onWalkingOut = null, bool playCompleteSound = true)
     {
         if (isLeaving) return;
         isLeaving = true;
@@ -245,13 +246,24 @@ public class Customer : MonoBehaviour
         waypoints.Clear();
         currentWaypointIndex = 0;
 
-        pendingExitPos = exitPos;
+        pendingExitPath.Clear();
+        if (exitPath != null && exitPath.Count > 0)
+            pendingExitPath.AddRange(exitPath);
+        else
+            pendingExitPath.Add(transform.position + Vector3.forward * 5f);
+
         onStartWalkingOut = onWalkingOut;
 
         if (animator != null)
             animator.SetTrigger("Greeting");
 
         StartCoroutine(GreetingThenExit());
+    }
+
+    // نسخه‌ی قبلی برای سازگاری (اگر جایی تک‌نقطه‌ای صدا زده شد)
+    public void Leave(Vector3 exitPos, System.Action onWalkingOut = null, bool playCompleteSound = true)
+    {
+        Leave(new List<Vector3> { exitPos }, onWalkingOut, playCompleteSound);
     }
 
     System.Collections.IEnumerator GreetingThenExit()
@@ -286,7 +298,7 @@ public class Customer : MonoBehaviour
         if (orderText != null)
             orderText.gameObject.SetActive(false);
 
-        FollowPath(new List<Vector3> { pendingExitPos });
+        FollowPath(pendingExitPath);
 
         // انیمیشن راه رفتن پخش بشه (نه بدون انیمیشن)
         SetHappyWalkAnim(false);
