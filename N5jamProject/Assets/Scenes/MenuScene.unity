@@ -414,6 +414,7 @@ GameObject:
   - component: {fileID: 75751473}
   - component: {fileID: 75751472}
   - component: {fileID: 75751471}
+  - component: {fileID: 75751474}
   m_Layer: 5
   m_Name: CreditBTN
   m_TagString: Untagged
@@ -547,6 +548,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 75751469}
   m_CullTransparentMesh: 1
+--- !u!114 &75751474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 75751469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ccb2f8d7adc61f4588c25b6caf9e0ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonHover
+  HoverScale: 1.2
+  Speed: 12
+  BounceAmount: 0.06
+  BounceSpeed: 18
 --- !u!1 &100444119
 GameObject:
   m_ObjectHideFlags: 0
@@ -2582,6 +2599,7 @@ GameObject:
   - component: {fileID: 562609134}
   - component: {fileID: 562609133}
   - component: {fileID: 562609132}
+  - component: {fileID: 562609135}
   m_Layer: 5
   m_Name: RoomBTN
   m_TagString: Untagged
@@ -2727,6 +2745,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 562609130}
   m_CullTransparentMesh: 1
+--- !u!114 &562609135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562609130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ccb2f8d7adc61f4588c25b6caf9e0ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonHover
+  HoverScale: 1.2
+  Speed: 12
+  BounceAmount: 0.06
+  BounceSpeed: 18
 --- !u!1 &571108416
 GameObject:
   m_ObjectHideFlags: 0
@@ -3168,6 +3202,7 @@ GameObject:
   - component: {fileID: 595655629}
   - component: {fileID: 595655628}
   - component: {fileID: 595655627}
+  - component: {fileID: 595655630}
   m_Layer: 5
   m_Name: SerachBTN
   m_TagString: Untagged
@@ -3289,6 +3324,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 595655625}
   m_CullTransparentMesh: 1
+--- !u!114 &595655630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595655625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ccb2f8d7adc61f4588c25b6caf9e0ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonHover
+  HoverScale: 1.2
+  Speed: 12
+  BounceAmount: 0.06
+  BounceSpeed: 18
 --- !u!1 &612043274
 GameObject:
   m_ObjectHideFlags: 0
@@ -4746,6 +4797,7 @@ GameObject:
   - component: {fileID: 866542691}
   - component: {fileID: 866542690}
   - component: {fileID: 866542689}
+  - component: {fileID: 866542692}
   m_Layer: 5
   m_Name: CreatLobbyBTN
   m_TagString: Untagged
@@ -4867,6 +4919,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 866542687}
   m_CullTransparentMesh: 1
+--- !u!114 &866542692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866542687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ccb2f8d7adc61f4588c25b6caf9e0ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonHover
+  HoverScale: 1.2
+  Speed: 12
+  BounceAmount: 0.06
+  BounceSpeed: 18
 --- !u!1 &878128839
 GameObject:
   m_ObjectHideFlags: 0
@@ -6446,6 +6514,7 @@ GameObject:
   - component: {fileID: 1133926715}
   - component: {fileID: 1133926714}
   - component: {fileID: 1133926713}
+  - component: {fileID: 1133926716}
   m_Layer: 5
   m_Name: RefreshBTN
   m_TagString: Untagged
@@ -6567,6 +6636,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133926711}
   m_CullTransparentMesh: 1
+--- !u!114 &1133926716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133926711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ccb2f8d7adc61f4588c25b6caf9e0ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonHover
+  HoverScale: 1.2
+  Speed: 12
+  BounceAmount: 0.06
+  BounceSpeed: 18
 --- !u!1 &1199247951
 GameObject:
   m_ObjectHideFlags: 0
@@ -7868,6 +7953,7 @@ GameObject:
   - component: {fileID: 1396352024}
   - component: {fileID: 1396352023}
   - component: {fileID: 1396352022}
+  - component: {fileID: 1396352025}
   m_Layer: 5
   m_Name: ExitBTN
   m_TagString: Untagged
@@ -8001,6 +8087,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1396352020}
   m_CullTransparentMesh: 1
+--- !u!114 &1396352025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1396352020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ccb2f8d7adc61f4588c25b6caf9e0ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonHover
+  HoverScale: 0.4
+  Speed: 12
+  BounceAmount: 0.06
+  BounceSpeed: 18
 --- !u!1 &1396614832
 GameObject:
   m_ObjectHideFlags: 0

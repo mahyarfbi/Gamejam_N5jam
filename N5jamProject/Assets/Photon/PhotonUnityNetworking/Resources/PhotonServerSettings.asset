@@ -51,6 +51,11 @@ MonoBehaviour:
   - RPC_SetHeldState
   - RPC_ReceiveRivalStats
   - RPC_SyncPromoLevel
+  - RPC_FinishCutscene
+  - RPC_ReportReady
+  - RPC_OnPlayerReady
+  - RPC_PlayDance
+  - RPC_StopDance
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

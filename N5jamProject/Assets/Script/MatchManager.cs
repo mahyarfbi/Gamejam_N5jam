@@ -40,6 +40,11 @@ public class MatchManager : MonoBehaviour
         matchEnded = true;
 
         Debug.Log("[MatchManager] Match ended!");
+
+        // 🆕 قطع آهنگ و پخش صدای پایان بازی
+        if (SoundManager.Instance != null)
+            SoundManager.Instance.PlayEndGameSound();
+
         MatchResultUI.ShowResultStatic();
     }
 }

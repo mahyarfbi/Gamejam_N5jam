@@ -1,5 +1,6 @@
 using UnityEngine;
 using Photon.Pun;
+using UnityEngine.SceneManagement;
 
 public class GameSceneManager : MonoBehaviourPunCallbacks
 {
@@ -18,5 +19,9 @@ public class GameSceneManager : MonoBehaviourPunCallbacks
 
         Debug.Log($"[GameScene] Instantiating Player for actor {actor} at {pos}");
         PhotonNetwork.Instantiate("Player", pos, rot);
+    }
+    public void EnterMenue()
+    {
+        SceneManager.LoadScene(0);
     }
 }

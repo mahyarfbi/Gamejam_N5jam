@@ -347,7 +347,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8136222348013675617}
-  - component: {fileID: 1820508419955524581}
   - component: {fileID: 7106137727335951539}
   - component: {fileID: 8533584130111882510}
   - component: {fileID: -6498367359804274490}
@@ -386,19 +385,6 @@ Transform:
   - {fileID: 975106045230748829}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -1.61, y: 0, z: 0}
---- !u!114 &1820508419955524581
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2185315276827029993}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd9e2ed95c3b495448bf3c8ea1873d7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PizzaCarton
-  acceptOnlyCooked: 1
 --- !u!65 &7106137727335951539
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,22 +34,22 @@ public class Launcher : MonoBehaviourPunCallbacks
 
     void Awake()
     {
+        // اگر آرایه ردیف‌ها ست نشده بود، خودکار از داخل Content پیدا کن
         if ((preMadeRows == null || preMadeRows.Length == 0) && contentParent != null)
             preMadeRows = contentParent.GetComponentsInChildren<LobbyRowUI>(true);
 
-        // 🆕 از اول همه ردیف‌ها غیرفعال باشن
+        // همه ردیف‌ها از ابتدا مخفی باشند
         if (preMadeRows != null)
         {
             foreach (var row in preMadeRows)
-            {
                 if (row != null) row.gameObject.SetActive(false);
-            }
         }
     }
 
     void Start()
     {
         PhotonNetwork.AutomaticallySyncScene = true;
+      
 
         if (createHostButton != null) createHostButton.onClick.AddListener(OnCreateHostClicked);
         if (searchButton != null) searchButton.onClick.AddListener(OnSearchByCodeClicked);
@@ -73,31 +75,56 @@ public class Launcher : MonoBehaviourPunCallbacks
         if (statusText != null) statusText.text = msg;
     }
 
+    string NormalizeDigits(string input)
+    {
+        if (string.IsNullOrEmpty(input)) return "";
+        var sb = new StringBuilder();
+        foreach (char c in input.Trim())
+        {
+            if (c >= '۰' && c <= '۹') sb.Append((char)('0' + (c - '۰')));
+            else if (c >= '٠' && c <= '٩') sb.Append((char)('0' + (c - '٠')));
+            else if (c >= '0' && c <= '9') sb.Append(c);
+        }
+        return sb.ToString();
+    }
+
+    // ---------------- HOST ----------------
+
     void OnCreateHostClicked()
     {
         if (isConnecting || !isConnectedAndReady) return;
-        if (!PhotonNetwork.IsConnectedAndReady) return; // 🆕 جلوگیری از ارور JoiningLobby
+        if (!PhotonNetwork.InLobby || !PhotonNetwork.IsConnectedAndReady)
+        {
+            SetStatus("Not ready yet. Wait a moment...");
+            return;
+        }
 
         isConnecting = true;
 
-        string code = Random.Range(10000, 99999).ToString();
+        // 🆕 ساخت کد ۵ رقمی با ارقام انگلیسی (مستقل از زبان سیستم)
+        string code = Random.Range(10000, 99999).ToString(CultureInfo.InvariantCulture);
         SetStatus($"Creating Lobby: {code}");
 
         RoomOptions options = new RoomOptions
         {
             MaxPlayers = maxPlayers,
             IsVisible = true,
-            IsOpen = true
+            IsOpen = true,
+            PublishUserId = true
         };
 
-        PhotonNetwork.CreateRoom(code, options);
+        PhotonNetwork.CreateRoom(code, options, TypedLobby.Default);
     }
+
+    // ---------------- JOIN BY 5-DIGIT CODE ----------------
 
     void OnSearchByCodeClicked()
     {
         if (isConnecting || !isConnectedAndReady) return;
 
-        string code = lobbyCodeInput != null ? lobbyCodeInput.text.Trim() : "";
+        string raw = lobbyCodeInput != null ? lobbyCodeInput.text : "";
+        string code = NormalizeDigits(raw);
+
         if (string.IsNullOrEmpty(code) || code.Length != 5)
         {
             SetStatus("Enter a valid 5-digit code!");
@@ -107,50 +134,59 @@ public class Launcher : MonoBehaviourPunCallbacks
         isConnecting = true;
         SetStatus($"Joining Lobby: {code}");
 
-        RoomOptions options = new RoomOptions { MaxPlayers = maxPlayers, IsVisible = true, IsOpen = true };
-        PhotonNetwork.JoinOrCreateRoom(code, options, TypedLobby.Default);
+        // 🆕 فقط JoinRoom (نه JoinOrCreateRoom) تا اگر کد اشتباه بود ارور بده و اتاق الکی نسازد
+        PhotonNetwork.JoinRoom(code);
     }
+
+    // ---------------- REFRESH LIST ----------------
 
     void OnRefreshClicked()
     {
-        if (!PhotonNetwork.IsConnectedAndReady) return;
-        PhotonNetwork.JoinLobby();
-        SetStatus("Refreshing server list...");
+        if (!isConnectedAndReady) return;
+
+        SetStatus("Refreshing...");
+
+        if (PhotonNetwork.InLobby)
+        {
+            // خروج و ورود مجدد برای گرفتن لیست کامل جدید
+            PhotonNetwork.LeaveLobby();
+        }
+        else
+        {
+            PhotonNetwork.JoinLobby(TypedLobby.Default);
+        }
     }
 
     void JoinRoomByName(string roomName)
     {
-        Debug.Log($"[Launcher] JoinRoomByName called: {roomName}");
-
-        if (isConnecting) return;
-
-        if (!PhotonNetwork.IsConnectedAndReady)
-        {
-            Debug.LogWarning("[Launcher] Not connected and ready yet!");
-            return;
-        }
-
+        if (isConnecting || !isConnectedAndReady) return;
         isConnecting = true;
         SetStatus($"Joining {roomName}...");
         PhotonNetwork.JoinRoom(roomName);
     }
 
-    // ---- Photon Callbacks ----
+    // ---------------- PHOTON CALLBACKS ----------------
 
     public override void OnConnectedToMaster()
     {
-        // 🆕 اینجا فقط وصل شو به لابی؛ دکمه‌ها هنوز خاموش بمونن
         SetStatus("Joining lobby...");
-        PhotonNetwork.JoinLobby();
+        PhotonNetwork.JoinLobby(TypedLobby.Default);
     }
 
     public override void OnJoinedLobby()
     {
         Debug.Log("[Launcher] Joined Lobby");
         isConnectedAndReady = true;
-        SetInteractable(true); // 🆕 حالا دکمه‌ها فعال
+        SetInteractable(true);
         SetStatus("Connected.");
         RefreshRoomListUI();
+    }
+
+    public override void OnLeftLobby()
+    {
+        roomListCache.Clear();
+        RefreshRoomListUI();
+        PhotonNetwork.JoinLobby(TypedLobby.Default);
     }
 
     public override void OnRoomListUpdate(List<RoomInfo> roomList)
@@ -182,14 +218,9 @@ public class Launcher : MonoBehaviourPunCallbacks
             if (preMadeRows[i] == null) continue;
 
             if (i < validRooms.Count)
-            {
                 preMadeRows[i].Setup(validRooms[i], i, JoinRoomByName);
-            }
             else
-            {
-                // 🆕 خالی‌ها کلاً مخفی بشن
                 preMadeRows[i].gameObject.SetActive(false);
-            }
         }
     }
 

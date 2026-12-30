@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7859443114395491664}
   - component: {fileID: 5131020869881059709}
   - component: {fileID: 4882803112968221434}
+  - component: {fileID: 2289176799008360224}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -59,6 +60,9 @@ MonoBehaviour:
   Body: {fileID: 1796699381668912793}
   rotationSpeed: 12
   angleOffset: 0
+  danceKey: 114
+  dance1Param: Dance 1
+  dance2Param: Dance 2
   pv: {fileID: 4882803112968221434}
 --- !u!114 &7929626596828501947
 MonoBehaviour:
@@ -81,6 +85,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   clip_Item: {fileID: 8300000, guid: 70b067a11af70b24890c0b8f267bc4e4, type: 3}
+  gamePanel: {fileID: 0}
+  pitzaNotCookedPanel: {fileID: 0}
+  unpackingPanel: {fileID: 0}
 --- !u!136 &7087951838265810352
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -184,6 +191,103 @@ MonoBehaviour:
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
+--- !u!82 &2289176799008360224
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240458922975329668}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.459
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &246718676029510654
 GameObject:
   m_ObjectHideFlags: 0
@@ -1789,10 +1893,10 @@ MonoBehaviour:
     SynchronizeType: 0
     Name: Jump
   - Type: 4
-    SynchronizeType: 0
+    SynchronizeType: 2
     Name: Dance 1
   - Type: 4
-    SynchronizeType: 0
+    SynchronizeType: 2
     Name: Dance 2
   - Type: 4
     SynchronizeType: 0

@@ -14,6 +14,9 @@ public enum CustomerState
 
 public class Customer : MonoBehaviour
 {
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip orderCompleteClip;
     public int customerId;
     public CustomerOrder order = new CustomerOrder();
     public TMP_Text orderText;
@@ -53,13 +56,22 @@ public class Customer : MonoBehaviour
     => remaining.TryGetValue(type, out int left) ? left : 0;
     void Awake()
     {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null)
+            audioSource.playOnAwake = false;
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
 
         if (visualRoot != null)
             visualRoot.localRotation = Quaternion.Euler(visualForwardFixEuler);
     }
-
+    void PlayOrderCompleteSound()
+    {
+        if (audioSource != null && orderCompleteClip != null)
+            audioSource.PlayOneShot(orderCompleteClip);
+    }
     void Update()
     {
         if (hasTarget)
@@ -223,10 +235,13 @@ public class Customer : MonoBehaviour
     }
 
     // 🆕 اضافه شدن کالبک اختیاری
-    public void Leave(Vector3 exitPos, System.Action onWalkingOut = null)
+    public void Leave(Vector3 exitPos, System.Action onWalkingOut = null, bool playCompleteSound = true)
     {
         if (isLeaving) return;
-        isLeaving = true; // 🆕
+        isLeaving = true;
+
+        if (playCompleteSound)
+            PlayOrderCompleteSound();
 
         isFrontCustomer = false;
         SetWalkingAnim(false);

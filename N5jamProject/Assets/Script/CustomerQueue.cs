@@ -8,7 +8,9 @@ public class CustomerQueue : MonoBehaviour
 
     [Header("Shop Ownership")]
     public int ownerActorNumber = 1;
-
+    [Header("Cutscene")]
+    public bool waitForCutscene = true;      // اگر true باشد، تا اتمام کات‌سین مشتری نمی‌آید
+    public float postCutsceneDelay = 2f;
     [Header("Refs")]
     public GameObject[] customerPrefabs;
     public Transform spawnPoint;
@@ -70,11 +72,21 @@ public class CustomerQueue : MonoBehaviour
             return;
         }
 
-        spawnTimer = firstSpawnDelay;
+        if (!waitForCutscene)
+            spawnTimer = firstSpawnDelay;
+        else
+            spawnTimer = float.MaxValue; // فعلاً هیچ اسپاونی انجام نشود
     }
-
+    public void BeginAfterCutscene()
+    {
+        if (!waitForCutscene) return;
+        waitForCutscene = false;
+        spawnTimer = postCutsceneDelay;
+        Debug.Log($"[CustomerQueue] Cutscene finished. First customer in {postCutsceneDelay}s");
+    }
     void Update()
     {
+        if (waitForCutscene) return;
         if (!isMyShop) return;
 
         if (MatchManager.Instance != null && MatchManager.Instance.matchEnded)
@@ -144,7 +156,7 @@ public class CustomerQueue : MonoBehaviour
                 RepositionQueue();
                 UpdateFrontCustomer();
             }
-        });
+        }, false); // 🆕 موقع تایم‌اوت صدای دینگ پخش نشه
     }
 
     void SpawnCustomer()
