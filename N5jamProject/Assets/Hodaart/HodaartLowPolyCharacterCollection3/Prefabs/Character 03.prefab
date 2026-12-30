@@ -1121,6 +1121,7 @@ GameObject:
   - component: {fileID: 6461818949859993707}
   - component: {fileID: -1573749763495063710}
   - component: {fileID: -6460615788206117691}
+  - component: {fileID: -4172129692789804464}
   m_Layer: 3
   m_Name: Character 03
   m_TagString: Untagged
@@ -1368,6 +1369,22 @@ MonoBehaviour:
   m_SynchronizeRotation: 1
   m_SynchronizeScale: 0
   m_UseLocal: 1
+--- !u!114 &-4172129692789804464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6415561937286359620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters: []
+  m_SynchronizeLayers: []
 --- !u!1 &6517018304040705117
 GameObject:
   m_ObjectHideFlags: 0
