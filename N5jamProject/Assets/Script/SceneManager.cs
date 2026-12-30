@@ -12,6 +12,7 @@ public class GameSceneController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 PausePanel.SetActive(true);
+                Cursor.lockState = CursorLockMode.None;
             }
         }
     }
@@ -23,6 +24,11 @@ public class GameSceneController : MonoBehaviour
     public void Menu()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    }
+
+    public void unlock()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
     }
 }
 
