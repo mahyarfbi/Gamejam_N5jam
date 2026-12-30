@@ -3302,67 +3302,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!1001 &179980380
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 240458922975329668, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 19.92
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -44.73
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3389664991682225294, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4882803112968221434, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
-      propertyPath: sceneViewId
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 735fa514b56868048be2c0322d6215f2, type: 3}
 --- !u!1 &198136856
 GameObject:
   m_ObjectHideFlags: 0
@@ -29929,7 +29868,7 @@ MonoBehaviour:
   podium2: {fileID: 1646145463}
   podium3Left: {fileID: 537257150}
   podium3Right: {fileID: 1609922728}
-  CustomerPanel: {fileID: 0}
+  CustomerPanel: {fileID: 854082424}
   tieThreshold: 1
   playDanceOnPodium: 1
   podiumCameraObject: {fileID: 1928673141}
@@ -68363,4 +68302,3 @@ SceneRoots:
   - {fileID: 909296644}
   - {fileID: 1269544057}
   - {fileID: 1781569637}
-  - {fileID: 179980380}
