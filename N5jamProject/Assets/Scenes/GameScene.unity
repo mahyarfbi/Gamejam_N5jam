@@ -8983,7 +8983,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e362e651e0f10344ad69ec3545d4105, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchManager
-  matchDuration: 60
+  matchDuration: 180
   remainingTime: 0
   matchEnded: 0
 --- !u!4 &524020715
@@ -10237,7 +10237,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &590213972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18580,7 +18580,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1095934111
 RectTransform:
   m_ObjectHideFlags: 0

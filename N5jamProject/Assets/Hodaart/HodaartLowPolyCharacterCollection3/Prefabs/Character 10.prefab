@@ -142,6 +142,7 @@ GameObject:
   - component: {fileID: -8754942783084153873}
   - component: {fileID: 4549245437134079618}
   - component: {fileID: 7502952324795323110}
+  - component: {fileID: 5210303324271938369}
   m_Layer: 3
   m_Name: Character 10
   m_TagString: Untagged
@@ -373,6 +374,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5210303324271938369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332946792230564792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 627855c7f81362d41938ffe0b1475957, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
+  m_SynchronizePosition: 1
+  m_SynchronizeRotation: 1
+  m_SynchronizeScale: 0
+  m_UseLocal: 1
 --- !u!1 &1944583520685231091
 GameObject:
   m_ObjectHideFlags: 0
