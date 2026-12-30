@@ -8983,7 +8983,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e362e651e0f10344ad69ec3545d4105, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchManager
-  matchDuration: 200
+  matchDuration: 420
   remainingTime: 0
   matchEnded: 0
 --- !u!4 &524020715
@@ -20118,10 +20118,10 @@ MonoBehaviour:
   openDistance: 3
   tvButton: {fileID: 923396786}
   mobileButton: {fileID: 908192037}
-  billboardButton: {fileID: 923396786}
+  billboardButton: {fileID: 740856075}
   tvPriceText: {fileID: 386212451}
   mobilePriceText: {fileID: 134859891}
-  billboardPriceText: {fileID: 386212451}
+  billboardPriceText: {fileID: 565777926}
   boostStatusText: {fileID: 0}
 --- !u!65 &1160525122
 BoxCollider:
@@ -25387,10 +25387,10 @@ MonoBehaviour:
   openDistance: 3
   tvButton: {fileID: 923396786}
   mobileButton: {fileID: 908192037}
-  billboardButton: {fileID: 923396786}
+  billboardButton: {fileID: 740856075}
   tvPriceText: {fileID: 386212451}
   mobilePriceText: {fileID: 134859891}
-  billboardPriceText: {fileID: 386212451}
+  billboardPriceText: {fileID: 565777926}
   boostStatusText: {fileID: 0}
 --- !u!4 &1483690270
 Transform:
