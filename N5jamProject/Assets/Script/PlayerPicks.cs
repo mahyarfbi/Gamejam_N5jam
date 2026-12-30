@@ -103,8 +103,6 @@ public class PlayerPicks : MonoBehaviour
 
         if (PromotionUI.Instance != null && PromotionUI.Instance.IsOpen)
         {
-            if (Input.GetKeyDown(KeyCode.E))
-                PromotionUI.Instance.Close();
             return;
         }
 

@@ -7,14 +7,10 @@ public class PromotionUI : MonoBehaviour
 {
     public static PromotionUI Instance { get; private set; }
 
-    [Header("Shop Ownership")]
-    [Tooltip("0 = همه/تست آفلاین | 1 = هاست | 2 = بازیکن دوم")]
-    public int ownerActorNumber = 1;
-
     [Header("Refs")]
-    public Transform player;
-    public Transform computer;
-    public GameObject panelRoot;
+    public Transform player;          // خالی بگذار؛ خودکار بازیکن لوکال را پیدا می‌کند
+    public Transform computer;        // کامپیوتر همین مغازه
+    public GameObject panelRoot;      // پنل UI همین کامپیوتر
     public Button backButton;
 
     [Header("Distance")]
@@ -37,20 +33,6 @@ public class PromotionUI : MonoBehaviour
 
     void Awake()
     {
-        int localActor = (PhotonNetwork.InRoom && PhotonNetwork.LocalPlayer != null)
-            ? PhotonNetwork.LocalPlayer.ActorNumber
-            : 1;
-
-        // 🆕 فقط نمونه‌ی مربوط به بازیکن لوکال فعال بماند
-        if (ownerActorNumber != 0 && ownerActorNumber != localActor)
-        {
-            enabled = false;
-            if (panelRoot != null) panelRoot.SetActive(false);
-            return;
-        }
-
-        Instance = this;
-
         if (panelRoot != null) panelRoot.SetActive(false);
     }
 
@@ -70,10 +52,11 @@ public class PromotionUI : MonoBehaviour
 
     void FindLocalPlayer()
     {
+        // اگر پلیر از قبل ست شده ولی مال من نیست، پاکش کن
         if (player != null)
         {
-            PhotonView pv = player.GetComponent<PhotonView>();
-            if (pv == null || !PhotonNetwork.InRoom || pv.IsMine)
+            PhotonView pvExisting = player.GetComponent<PhotonView>();
+            if (pvExisting == null || !PhotonNetwork.InRoom || pvExisting.IsMine)
                 return;
             player = null;
         }
@@ -93,12 +76,9 @@ public class PromotionUI : MonoBehaviour
 
     void Update()
     {
-        // 🆕 اگر بازی تموم شده، پنل بسته بماند
-        if (MatchManager.Instance != null && MatchManager.Instance.matchEnded)
-        {
-            if (IsOpen) Close();
+        // بازی تمام شده؟ پنل بسته باشد
+        if (PromotionUI.Instance != null && PromotionUI.Instance.IsOpen)
             return;
-        }
 
         if (player == null) FindLocalPlayer();
         if (player == null || computer == null) return;
@@ -106,16 +86,23 @@ public class PromotionUI : MonoBehaviour
         float dist = Vector3.Distance(player.position, computer.position);
         bool inRange = dist <= openDistance;
 
-        // باز/بسته کردن با E
+        // باز/بسته کردن با E وقتی نزدیک کامپیوتر هستی
         if (inRange && Input.GetKeyDown(KeyCode.E))
         {
             if (IsOpen) Close();
             else Open();
         }
 
-        // بستن با Backspace یا دکمه Back
+        // بستن با Backspace
         if (IsOpen && Input.GetKeyDown(KeyCode.Backspace))
             Close();
+
+        // اگر از محدوده خارج شدی و پنل باز بود، خودکار ببند
+        if (IsOpen && !inRange)
+        {
+            Close();
+            return;
+        }
 
         if (!IsOpen) return;
         if (PromotionManager.Instance == null) return;
@@ -145,6 +132,7 @@ public class PromotionUI : MonoBehaviour
 
     public void Open()
     {
+        Instance = this;
         if (panelRoot != null) panelRoot.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -155,6 +143,9 @@ public class PromotionUI : MonoBehaviour
         if (panelRoot != null) panelRoot.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        if (Instance == this)
+            Instance = null;
     }
 
     void Buy(PromotionType type)
