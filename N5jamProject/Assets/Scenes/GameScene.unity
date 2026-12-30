@@ -25210,11 +25210,11 @@ MonoBehaviour:
   panelRoot: {fileID: 1898306163}
   backButton: {fileID: 957055120}
   openDistance: 3
-  tvButton: {fileID: 0}
-  mobileButton: {fileID: 0}
+  tvButton: {fileID: 923396786}
+  mobileButton: {fileID: 908192037}
   billboardButton: {fileID: 923396786}
-  tvPriceText: {fileID: 0}
-  mobilePriceText: {fileID: 0}
+  tvPriceText: {fileID: 386212451}
+  mobilePriceText: {fileID: 134859891}
   billboardPriceText: {fileID: 386212451}
   boostStatusText: {fileID: 0}
 --- !u!4 &1483690270
