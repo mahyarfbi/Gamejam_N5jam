@@ -8,25 +8,25 @@ public class PromotionUI : MonoBehaviour
     public static PromotionUI Instance { get; private set; }
 
     [Header("Refs")]
-    public Transform player;          // خالی بگذار؛ خودکار بازیکن لوکال را پیدا می‌کند
+    public Transform player;          // خالی بگذار تا بازیکن لوکال را پیدا کند
     public Transform computer;        // کامپیوتر همین مغازه
-    public GameObject panelRoot;      // پنل UI همین کامپیوتر
-    public Button backButton;
+    public GameObject panelRoot;      // به PromotWindos وصل کن
+    public Button backButton;         // به BackBTN وصل کن
 
     [Header("Distance")]
     public float openDistance = 3f;
 
     [Header("Promotion Buttons")]
-    public Button newspaperButton;
-    public Button phoneButton;
-    public Button billboardButton;
+    public Button tvButton;           // به دکمه TV وصل کن
+    public Button mobileButton;       // به دکمه Mobile وصل کن
+    public Button billboardButton;    // به دکمه Bilboard وصل کن
 
-    [Header("Price Labels")]
-    public TMP_Text newspaperPriceText;
-    public TMP_Text phonePriceText;
+    [Header("Price Labels (اختیاری)")]
+    public TMP_Text tvPriceText;
+    public TMP_Text mobilePriceText;
     public TMP_Text billboardPriceText;
 
-    [Header("Status")]
+    [Header("Status (اختیاری)")]
     public TMP_Text boostStatusText;
 
     public bool IsOpen => panelRoot != null && panelRoot.activeSelf;
@@ -38,10 +38,10 @@ public class PromotionUI : MonoBehaviour
 
     void Start()
     {
-        if (newspaperButton != null)
-            newspaperButton.onClick.AddListener(() => Buy(PromotionType.Newspaper));
-        if (phoneButton != null)
-            phoneButton.onClick.AddListener(() => Buy(PromotionType.Phone));
+        if (tvButton != null)
+            tvButton.onClick.AddListener(() => Buy(PromotionType.TV));
+        if (mobileButton != null)
+            mobileButton.onClick.AddListener(() => Buy(PromotionType.Mobile));
         if (billboardButton != null)
             billboardButton.onClick.AddListener(() => Buy(PromotionType.Billboard));
         if (backButton != null)
@@ -52,7 +52,6 @@ public class PromotionUI : MonoBehaviour
 
     void FindLocalPlayer()
     {
-        // اگر پلیر از قبل ست شده ولی مال من نیست، پاکش کن
         if (player != null)
         {
             PhotonView pvExisting = player.GetComponent<PhotonView>();
@@ -76,9 +75,11 @@ public class PromotionUI : MonoBehaviour
 
     void Update()
     {
-        // بازی تمام شده؟ پنل بسته باشد
-        if (PromotionUI.Instance != null && PromotionUI.Instance.IsOpen)
+        if (MatchManager.Instance != null && MatchManager.Instance.matchEnded)
+        {
+            if (IsOpen) Close();
             return;
+        }
 
         if (player == null) FindLocalPlayer();
         if (player == null || computer == null) return;
@@ -86,18 +87,15 @@ public class PromotionUI : MonoBehaviour
         float dist = Vector3.Distance(player.position, computer.position);
         bool inRange = dist <= openDistance;
 
-        // باز/بسته کردن با E وقتی نزدیک کامپیوتر هستی
         if (inRange && Input.GetKeyDown(KeyCode.E))
         {
             if (IsOpen) Close();
             else Open();
         }
 
-        // بستن با Backspace
         if (IsOpen && Input.GetKeyDown(KeyCode.Backspace))
             Close();
 
-        // اگر از محدوده خارج شدی و پنل باز بود، خودکار ببند
         if (IsOpen && !inRange)
         {
             Close();
@@ -110,15 +108,15 @@ public class PromotionUI : MonoBehaviour
         var pm = PromotionManager.Instance;
         int money = EconomyManager.Instance != null ? EconomyManager.Instance.money : 0;
 
-        if (newspaperButton != null)
-            newspaperButton.interactable = money >= pm.newspaperPrice && pm.GetBoost(PromotionType.Newspaper) > pm.CurrentBoost;
-        if (phoneButton != null)
-            phoneButton.interactable = money >= pm.phonePrice && pm.GetBoost(PromotionType.Phone) > pm.CurrentBoost;
+        if (tvButton != null)
+            tvButton.interactable = money >= pm.tvPrice && pm.GetBoost(PromotionType.TV) > pm.CurrentBoost;
+        if (mobileButton != null)
+            mobileButton.interactable = money >= pm.mobilePrice && pm.GetBoost(PromotionType.Mobile) > pm.CurrentBoost;
         if (billboardButton != null)
             billboardButton.interactable = money >= pm.billboardPrice && pm.GetBoost(PromotionType.Billboard) > pm.CurrentBoost;
 
-        if (newspaperPriceText != null) newspaperPriceText.text = $"${pm.newspaperPrice}";
-        if (phonePriceText != null) phonePriceText.text = $"${pm.phonePrice}";
+        if (tvPriceText != null) tvPriceText.text = $"${pm.tvPrice}";
+        if (mobilePriceText != null) mobilePriceText.text = $"${pm.mobilePrice}";
         if (billboardPriceText != null) billboardPriceText.text = $"${pm.billboardPrice}";
 
         if (boostStatusText != null)
@@ -144,8 +142,7 @@ public class PromotionUI : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        if (Instance == this)
-            Instance = null;
+        if (Instance == this) Instance = null;
     }
 
     void Buy(PromotionType type)

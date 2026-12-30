@@ -10109,11 +10109,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2beeed62819fa8342acb6c79b83700b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PromotionManager
-  newspaperPrice: 25
-  phonePrice: 50
+  tvPrice: 25
+  mobilePrice: 50
   billboardPrice: 100
-  newspaperBoost: 1.5
-  phoneBoost: 2
+  tvBoost: 2.5
+  mobileBoost: 4
   billboardBoost: 3
 --- !u!4 &585494334
 Transform:
@@ -12208,7 +12208,7 @@ GameObject:
   - component: {fileID: 740856073}
   - component: {fileID: 740856075}
   m_Layer: 5
-  m_Name: Phone
+  m_Name: Bilboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15125,7 +15125,7 @@ GameObject:
   - component: {fileID: 923396784}
   - component: {fileID: 923396786}
   m_Layer: 5
-  m_Name: Bilboard
+  m_Name: TV
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20081,11 +20081,11 @@ MonoBehaviour:
   panelRoot: {fileID: 1898306163}
   backButton: {fileID: 957055120}
   openDistance: 3
-  newspaperButton: {fileID: 908192037}
-  phoneButton: {fileID: 740856075}
+  tvButton: {fileID: 0}
+  mobileButton: {fileID: 0}
   billboardButton: {fileID: 923396786}
-  newspaperPriceText: {fileID: 134859891}
-  phonePriceText: {fileID: 565777926}
+  tvPriceText: {fileID: 0}
+  mobilePriceText: {fileID: 0}
   billboardPriceText: {fileID: 386212451}
   boostStatusText: {fileID: 0}
 --- !u!65 &1160525122
@@ -25210,11 +25210,11 @@ MonoBehaviour:
   panelRoot: {fileID: 1898306163}
   backButton: {fileID: 957055120}
   openDistance: 3
-  newspaperButton: {fileID: 908192037}
-  phoneButton: {fileID: 740856075}
+  tvButton: {fileID: 0}
+  mobileButton: {fileID: 0}
   billboardButton: {fileID: 923396786}
-  newspaperPriceText: {fileID: 134859891}
-  phonePriceText: {fileID: 565777926}
+  tvPriceText: {fileID: 0}
+  mobilePriceText: {fileID: 0}
   billboardPriceText: {fileID: 386212451}
   boostStatusText: {fileID: 0}
 --- !u!4 &1483690270
