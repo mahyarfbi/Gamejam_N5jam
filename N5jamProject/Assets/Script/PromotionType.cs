@@ -1,6 +1,6 @@
 public enum PromotionType
 {
-    Newspaper,
-    Phone,
+    TV,
+    Mobile,
     Billboard
 }
