@@ -41,10 +41,11 @@ public class MatchManager : MonoBehaviour
 
         Debug.Log("[MatchManager] Match ended!");
 
-        // 🆕 قطع آهنگ و پخش صدای پایان بازی
-        if (SoundManager.Instance != null)
-            SoundManager.Instance.PlayEndGameSound();
+        // 🆕 انتقال بازیکن به سکو
+        if (PodiumManager.Instance != null)
+            PodiumManager.Instance.MoveLocalPlayerToPodium();
 
+        // نمایش پنل پایان بازی
         MatchResultUI.ShowResultStatic();
     }
 }

@@ -1,6 +1,7 @@
 using System.Text;
 using TMPro;
 using UnityEngine;
+using Photon.Pun;
 
 public class CustomerOrderPanel : MonoBehaviour
 {
@@ -8,11 +9,11 @@ public class CustomerOrderPanel : MonoBehaviour
 
     [Header("UI Refs")]
     public GameObject panelRoot;
-    public TMP_Text pizzaNameTXT;         // متن کنار عکس
-    public Transform pizzaImagesParent;   // PizzalMG
+    public TMP_Text pizzaNameTXT;
+    public Transform pizzaImagesParent; // PizzalMG
 
     [Header("Range")]
-    public Transform player;
+    public Transform player; // اختیاری؛ در آنلاین خودکار با IsMine جایگزین می‌شود
     public float showDistance = 8f;
 
     void Awake()
@@ -26,15 +27,13 @@ public class CustomerOrderPanel : MonoBehaviour
         if (panelRoot == null) panelRoot = gameObject;
         panelRoot.SetActive(false);
         HideAll();
+        FindLocalPlayer();
     }
 
     void Update()
     {
-        if (player == null)
-        {
-            var picks = FindObjectOfType<PlayerPicks>();
-            if (picks != null) player = picks.transform;
-        }
+        // 🆕 مطمئن شو player همیشه بازیکن لوکال خودت است (نه هاست)
+        EnsureLocalPlayer();
 
         if (player == null || CustomerQueue.Instance == null)
         {
@@ -54,28 +53,60 @@ public class CustomerOrderPanel : MonoBehaviour
         else ClosePanel();
     }
 
+    void FindLocalPlayer()
+    {
+        player = null;
+        EnsureLocalPlayer();
+    }
+
+    void EnsureLocalPlayer()
+    {
+        // اگر player از قبل ست شده، چک کن مال خودت (IsMine) باشد
+        if (player != null)
+        {
+            PhotonView existingPv = player.GetComponent<PhotonView>();
+            if (existingPv == null || existingPv.IsMine)
+                return; // درسته
+
+            player = null; // اشتباه بود (مثلاً هاست بوده)
+        }
+
+        // پیدا کردن بازیکن لوکال با چک IsMine
+        PlayerPicks[] all = FindObjectsOfType<PlayerPicks>();
+        foreach (var picks in all)
+        {
+            PhotonView pv = picks.GetComponent<PhotonView>();
+            if (pv == null || pv.IsMine)
+            {
+                player = picks.transform;
+                return;
+            }
+        }
+    }
+
     void OpenPanel(Customer customer)
     {
         if (panelRoot != null && !panelRoot.activeSelf)
             panelRoot.SetActive(true);
 
-        Refresh(customer);
+        RefreshText(customer);
     }
 
     void ClosePanel()
     {
-        HideAll();
         if (panelRoot != null && panelRoot.activeSelf)
             panelRoot.SetActive(false);
+
+        HideAll();
     }
 
     public void RefreshIfShowing(Customer customer)
     {
         if (panelRoot != null && panelRoot.activeSelf)
-            Refresh(customer);
+            RefreshText(customer);
     }
 
-    void Refresh(Customer customer)
+    void RefreshText(Customer customer)
     {
         if (customer == null) return;
 
@@ -91,7 +122,6 @@ public class CustomerOrderPanel : MonoBehaviour
 
             hasAny = true;
 
-            // روشن کردن عکس مربوطه
             GameObject img = FindPizzaImage(type);
             if (img != null) img.SetActive(true);
 
@@ -99,7 +129,6 @@ public class CustomerOrderPanel : MonoBehaviour
             sb.Append($"{type} x{count}");
         }
 
-        // 🆕 متن دقیقاً همراه عکس روشن می‌شود
         if (pizzaNameTXT != null)
         {
             pizzaNameTXT.text = sb.ToString();
@@ -118,7 +147,6 @@ public class CustomerOrderPanel : MonoBehaviour
             }
         }
 
-        // 🆕 خاموش کردن متن همراه با عکس‌ها
         if (pizzaNameTXT != null)
             pizzaNameTXT.gameObject.SetActive(false);
     }

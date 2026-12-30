@@ -29,7 +29,17 @@ public class PlayerMovement : MonoBehaviourPun
     private float xRotation;
     public PhotonView pv;
     Animator anim;
+    private bool podiumMode = false;
 
+    public void SetPodiumMode(bool active)
+    {
+        podiumMode = active;
+        if (active)
+        {
+            if (anim != null)
+                anim.SetBool("Running", false);
+        }
+    }
     void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -42,6 +52,13 @@ public class PlayerMovement : MonoBehaviourPun
     void Update()
     {
         if (pv != null && !pv.IsMine) return;
+
+        // 🆕 اگر بازی تموم شده یا در حالت سکو هستیم، کنترل حرکت/ماوس/رقص قطع شود
+        if (podiumMode || (MatchManager.Instance != null && MatchManager.Instance.matchEnded))
+        {
+            if (anim != null) anim.SetBool("Running", false);
+            return;
+        }
 
         Move();
         Look();
