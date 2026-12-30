@@ -30,7 +30,7 @@ public class PlayerMovement : MonoBehaviourPun
     public PhotonView pv;
     Animator anim;
     private bool podiumMode = false;
-
+    public bool IsOnPodium => podiumMode;
     public void SetPodiumMode(bool active)
     {
         podiumMode = active;

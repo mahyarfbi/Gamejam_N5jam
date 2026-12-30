@@ -80,14 +80,11 @@ MonoBehaviour:
   handPoint: {fileID: 546383278427356193}
   interactDistance: 3
   uiDistance: 3
-  pv: {fileID: 4882803112968221434}
   interactMask:
     serializedVersion: 2
     m_Bits: 8
+  pv: {fileID: 4882803112968221434}
   clip_Item: {fileID: 8300000, guid: 70b067a11af70b24890c0b8f267bc4e4, type: 3}
-  gamePanel: {fileID: 0}
-  pitzaNotCookedPanel: {fileID: 0}
-  unpackingPanel: {fileID: 0}
 --- !u!136 &7087951838265810352
 CapsuleCollider:
   m_ObjectHideFlags: 0

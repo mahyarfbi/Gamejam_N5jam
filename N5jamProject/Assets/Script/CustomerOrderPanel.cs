@@ -32,7 +32,14 @@ public class CustomerOrderPanel : MonoBehaviour
 
     void Update()
     {
-        // 🆕 مطمئن شو player همیشه بازیکن لوکال خودت است (نه هاست)
+        if ((MatchManager.Instance != null && MatchManager.Instance.matchEnded) ||
+      (player != null && player.GetComponent<PlayerMovement>() != null && player.GetComponent<PlayerMovement>().IsOnPodium))
+        {
+            if (panelRoot != null && panelRoot.activeSelf)
+                panelRoot.SetActive(false);
+            return;
+        }
+
         EnsureLocalPlayer();
 
         if (player == null || CustomerQueue.Instance == null)

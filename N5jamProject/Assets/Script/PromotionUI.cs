@@ -68,7 +68,7 @@ public class PromotionUI : MonoBehaviour
         }
 
         // بستن با ESC یا Back (back در Start وصل شده)
-        if (IsOpen && Input.GetKeyDown(KeyCode.Escape))
+        if (IsOpen && Input.GetKeyDown(KeyCode.Backspace))
             Close();
 
         if (!IsOpen) return;

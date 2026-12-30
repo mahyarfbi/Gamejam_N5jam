@@ -56,6 +56,8 @@ MonoBehaviour:
   - RPC_OnPlayerReady
   - RPC_PlayDance
   - RPC_StopDance
+  - RPC_Initialize
+  - RPC_PlayGreeting
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

@@ -1,3 +1,4 @@
+using Photon.Pun;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
@@ -41,7 +42,7 @@ public class Customer : MonoBehaviour
     public int starPenalty = 0;
     public int moneyEarned = 0;
     public bool isFrontCustomer = false;
-
+    public PhotonView photonView;
     List<Vector3> waypoints = new List<Vector3>();
     int currentWaypointIndex = 0;
     Vector3 pendingExitPos;
@@ -54,19 +55,13 @@ public class Customer : MonoBehaviour
     Dictionary<PizzaType, int> remaining = new Dictionary<PizzaType, int>();
     public int GetRemainingCount(PizzaType type)
     => remaining.TryGetValue(type, out int left) ? left : 0;
-    void Awake()
-    {
-        if (audioSource == null)
-            audioSource = GetComponent<AudioSource>();
-
-        if (audioSource != null)
-            audioSource.playOnAwake = false;
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
-
-        if (visualRoot != null)
-            visualRoot.localRotation = Quaternion.Euler(visualForwardFixEuler);
-    }
+   void Awake()
+{
+    if (photonView == null) photonView = GetComponent<PhotonView>();
+    if (animator == null) animator = GetComponentInChildren<Animator>();
+    if (visualRoot != null)
+        visualRoot.localRotation = Quaternion.Euler(visualForwardFixEuler);
+}
     void PlayOrderCompleteSound()
     {
         if (audioSource != null && orderCompleteClip != null)

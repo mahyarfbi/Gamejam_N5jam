@@ -1773,15 +1773,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 793b69bcaba1abc41be38aebef8cc63d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
-  audioSource: {fileID: 0}
-  orderCompleteClip: {fileID: 8300000, guid: 6b0a798e5f16727449c7250f740f11c8, type: 3}
   customerId: 0
   order:
     items: []
   orderText: {fileID: 7187657463120261864, guid: 08f606ae238eefc46a81976fddb135f3, type: 3}
   state: 0
-  isLeaving: 0
-  reviewGiven: 0
   moveSpeed: 2
   rotationSpeed: 8
   timerStarted: 0
@@ -1793,6 +1789,10 @@ MonoBehaviour:
   starPenalty: 0
   moneyEarned: 0
   isFrontCustomer: 0
+  isLeaving: 0
+  reviewGiven: 0
+  audioSource: {fileID: 0}
+  orderCompleteClip: {fileID: 8300000, guid: 6b0a798e5f16727449c7250f740f11c8, type: 3}
 --- !u!65 &-6936934887852933986
 BoxCollider:
   m_ObjectHideFlags: 0

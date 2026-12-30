@@ -1,11 +1,14 @@
+using System.Collections;
 using UnityEngine;
-using Photon.Pun;
 using UnityEngine.SceneManagement;
+using Photon.Pun;
 
 public class GameSceneManager : MonoBehaviourPunCallbacks
 {
     public Transform[] spawnPoints;
-    public string menuSceneName = "MenuScene"; // اگر می‌خوای با اسم صحنه بره؛ خالی بذار تا ایندکس 0 بره
+    public string menuSceneName = "MenuScene"; // اگر خالی بگذاری، ایندکس 0 لود می‌شود
+
+    bool goingToMenu = false;
 
     void Start()
     {
@@ -20,32 +23,51 @@ public class GameSceneManager : MonoBehaviourPunCallbacks
         Debug.Log($"[GameScene] Instantiating Player for actor {actor} at {pos}");
         PhotonNetwork.Instantiate("Player", pos, rot);
     }
+   
 
-    // این متد به دکمه‌ی UI وصل می‌شود
     public void EnterMenu()
     {
-        // آزاد کردن ماوس برای اطمینان از کلیک
+        if (goingToMenu) return;
+        goingToMenu = true;
+
+        Debug.Log("[GameSceneManager] EnterMenu clicked");
+
+        Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
+        StartCoroutine(LeaveAndLoadMenu());
+    }
+   
+    IEnumerator LeaveAndLoadMenu()
+    {
+        PhotonNetwork.AutomaticallySyncScene = false;
+
         if (PhotonNetwork.InRoom)
         {
-            PhotonNetwork.LeaveRoom(); // بعد از خروج، OnLeftRoom صدا زده می‌شود
+            PhotonNetwork.LeaveRoom();
+
+            // حداکثر ۲ ثانیه صبر کن تا از اتاق خارج شویم
+            float timer = 0f;
+            while (PhotonNetwork.InRoom && timer < 2f)
+            {
+                timer += Time.unscaledDeltaTime;
+                yield return null;
+            }
         }
-        else
-        {
-            LoadMenu();
-        }
+
+        LoadMenuScene();
     }
 
-    // 🆕 وقتی واقعاً از اتاق خارج شد
+   
     public override void OnLeftRoom()
     {
-        Debug.Log("[GameSceneManager] Left room -> loading menu");
-        LoadMenu();
+        if (!goingToMenu) return;
+        Debug.Log("[GameSceneManager] OnLeftRoom -> loading menu");
+        LoadMenuScene();
     }
 
-    void LoadMenu()
+    void LoadMenuScene()
     {
         if (!string.IsNullOrEmpty(menuSceneName))
             SceneManager.LoadScene(menuSceneName);

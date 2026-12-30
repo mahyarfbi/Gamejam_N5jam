@@ -11,6 +11,8 @@ public class PodiumManager : MonoBehaviour
     public Transform podium3Left;
     public Transform podium3Right;
     public GameObject CustomerPanel;
+    public AudioSource audio;
+    public AudioClip clip_End;
     [Header("Tie Settings")]
     [Tooltip("اختلاف امتیاز کمتر از این مقدار مساوی حساب می‌شود")]
     public float tieThreshold = 1f;
@@ -121,7 +123,12 @@ public class PodiumManager : MonoBehaviour
         DisableLocalPlayerCamera(pm);
         EnablePodiumCamera();
         CustomerPanel.SetActive(false);
+        audio.Stop();
+        audio.PlayOneShot(clip_End);
         CharacterController cc = pm.GetComponent<CharacterController>();
+        PlayerPicks picks = pm.GetComponent<PlayerPicks>();
+        if (picks != null)
+            picks.enabled = false;
         if (cc != null) cc.enabled = false;
 
         pm.transform.position = target.position;

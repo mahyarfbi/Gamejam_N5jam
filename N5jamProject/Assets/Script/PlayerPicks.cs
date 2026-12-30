@@ -1,6 +1,4 @@
-
 using Photon.Pun;
-using System.Collections;
 using UnityEngine;
 
 public class PlayerPicks : MonoBehaviour
@@ -9,157 +7,136 @@ public class PlayerPicks : MonoBehaviour
     public Transform handPoint;
 
     [Header("Interaction")]
-    public float interactDistance = 1f;
+    public float interactDistance = 1.5f;
     public float uiDistance = 3f;
-    GameObject interactPanel;
-
-    public PhotonView pv;
     public LayerMask interactMask;
+    public PhotonView pv;
 
     [Header("Audio")]
     public AudioClip clip_Item;
     AudioSource audio;
 
+    GameObject interactPanel;
     PlayerHandVisual handVisual;
     GameObject holdingItem;
-    [Header("UI Panels (Assign in Inspector)")]
-    public GameObject gamePanel;
-    public GameObject pitzaNotCookedPanel;
-    public GameObject unpackingPanel;
-    // 🆕 آنلاین هستیم یا آفلاین تست می‌کنیم
+
     bool IsOnline => PhotonNetwork.InRoom && PhotonNetwork.IsConnected;
-  
+
+    void Awake()
+    {
+        if (pv == null) pv = GetComponent<PhotonView>();
+        if (handVisual == null) handVisual = GetComponent<PlayerHandVisual>();
+        if (audio == null) audio = GetComponent<AudioSource>();
+    }
+
     private void Start()
     {
-      
+        // fallback دوربین و دست
+        if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>(true);
+        if (playerCamera == null) playerCamera = Camera.main;
 
-        audio = GetComponent<AudioSource>();
-        handVisual = GetComponent<PlayerHandVisual>();
+        if (handPoint == null)
+        {
+            Transform t = transform.Find("HandPoint");
+            if (t == null)
+            {
+                foreach (Transform child in GetComponentsInChildren<Transform>(true))
+                {
+                    if (child.name.ToLower().Contains("hand"))
+                    {
+                        t = child;
+                        break;
+                    }
+                }
+            }
+            if (t != null) handPoint = t;
+        }
+
+        if (audio == null)
+        {
+            audio = GetComponent<AudioSource>();
+            if (audio == null) audio = GetComponentInChildren<AudioSource>();
+        }
+
+        FindInteractPanel();
+        if (interactPanel != null) interactPanel.SetActive(false);
+    }
+
+    void FindInteractPanel()
+    {
+        if (interactPanel != null) return;
+
         interactPanel = GameObject.Find("Item Interaction Panel");
+        if (interactPanel == null) interactPanel = GameObject.Find("InteractionPanel");
+
         if (interactPanel == null)
-            interactPanel = GameObject.Find("InteractionPanel");
-        handVisual = GetComponent<PlayerHandVisual>();
-        audio = GetComponent<AudioSource>();
-        if (audio == null) audio = GetComponentInChildren<AudioSource>();
-        if (audio == null) audio = gameObject.AddComponent<AudioSource>();
-
-        audio.playOnAwake = false;
-        audio.spatialBlend = 0f; // 2D تا از هر فاصله‌ای شنیده شود
-        audio.volume = 1f;
-
-        if (clip_Item == null)
-            Debug.LogWarning("[PlayerPicks] clip_Item در Inspector ست نشده!");
+        {
+            // جستجو حتی در آبجکت‌های غیرفعال تو صحنه
+            GameObject[] all = Resources.FindObjectsOfTypeAll<GameObject>();
+            foreach (var go in all)
+            {
+                if (go == null) continue;
+                if (!go.scene.IsValid()) continue; // فقط آبجکت‌های صحنه نه پریفب
+                if (go.name == "Item Interaction Panel" || go.name == "InteractionPanel")
+                {
+                    interactPanel = go;
+                    break;
+                }
+            }
+        }
     }
 
     void PlayItemSound()
     {
-        if (audio == null)
+        if (audio == null) audio = GetComponent<AudioSource>();
+        if (audio != null && clip_Item != null)
         {
-            audio = GetComponent<AudioSource>();
-            if (audio == null) audio = gameObject.AddComponent<AudioSource>();
             audio.spatialBlend = 0f;
-        }
-
-        if (clip_Item != null)
             audio.PlayOneShot(clip_Item);
-        else
-            Debug.LogWarning("[PlayerPicks] PlayItemSound: clip_Item null است!");
-    }
-
-    string GetCleanPrefabName(GameObject obj)
-    {
-        if (obj == null) return "";
-        return obj.name.Replace("(Clone)", "");
+        }
     }
 
     void Update()
     {
-        void Update()
+        if (pv == null) pv = GetComponent<PhotonView>();
+        if (pv != null && !pv.IsMine) return;
+
+        if (PromotionUI.Instance != null && PromotionUI.Instance.IsOpen)
         {
-            if (pv == null) pv = GetComponent<PhotonView>();
-            if (pv != null && !pv.IsMine) return;
-
-            if (PromotionUI.Instance != null && PromotionUI.Instance.IsOpen)
-            {
-                if (Input.GetKeyDown(KeyCode.E))
-                    PromotionUI.Instance.Close();
-                return;
-            }
-
-            CheckUI();
             if (Input.GetKeyDown(KeyCode.E))
-                Interact();
+                PromotionUI.Instance.Close();
+            return;
         }
+
+        CheckUI();
+
+        if (Input.GetKeyDown(KeyCode.E))
+            Interact();
     }
 
     void CheckUI()
     {
         if (pv != null && !pv.IsMine) return;
-        if (playerCamera == null) return;
 
-        // 🆕 تلاش مجدد برای پیدا کردن پنل وقتی GameUI بعد از کات‌سین فعال شد
-        if (interactPanel == null)
+        if (interactPanel == null) FindInteractPanel();
+        if (interactPanel == null) return;
+
+        if (playerCamera == null)
         {
-            interactPanel = GameObject.Find("Item Interaction Panel");
-            if (interactPanel == null)
-                interactPanel = GameObject.Find("InteractionPanel");
-            if (interactPanel == null)
-                return;
+            interactPanel.SetActive(holdingItem != null);
+            return;
         }
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+        bool hitSomething = Physics.Raycast(ray, out _, uiDistance, interactMask);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, uiDistance, interactMask))
-            interactPanel.SetActive(true);
-        else
-            interactPanel.SetActive(holdingItem != null);
-    }
-
-    // 🆕 ساخت آیتم: آنلاین با Photon، آفلاین با Instantiate معمولی
-    GameObject SpawnItem(GameObject prefab)
-    {
-        if (IsOnline)
-            return PhotonNetwork.Instantiate(prefab.name, handPoint.position, handPoint.rotation);
-        else
-            return Instantiate(prefab, handPoint.position, handPoint.rotation);
-    }
-
-    // 🆕 نابودی آیتم با توجه به وضعیت
-    void SafeDestroy(GameObject obj)
-    {
-        if (obj == null) return;
-
-        if (IsOnline && obj.GetComponent<PhotonView>() != null)
-            PhotonNetwork.Destroy(obj);
-        else
-            Destroy(obj);
-    }
-
-    // 🆕 انتقال مالکیت فقط آنلاین
-    void SafeTakeOwnership(GameObject obj)
-    {
-        if (!IsOnline || obj == null) return;
-
-        PhotonView itemPv = obj.GetComponent<PhotonView>();
-        if (itemPv != null && !itemPv.IsMine)
-            itemPv.TransferOwnership(PhotonNetwork.LocalPlayer);
-    }
-
-    // 🆕 نمایش آیتم در دست فقط آنلاین (آفلاین خودت می‌بینی نیازی به dummy نیست)
-    void ShowHandVisual()
-    {
-        if (IsOnline && handVisual != null && holdingItem != null)
-            handVisual.ShowItem(GetCleanPrefabName(holdingItem));
-    }
-
-    void ClearHandVisual()
-    {
-        if (IsOnline && handVisual != null)
-            handVisual.ClearItem();
+        interactPanel.SetActive(hitSomething || holdingItem != null);
     }
 
     void ParentToHand(GameObject item)
     {
+        if (item == null) return;
+        if (handPoint == null) handPoint = transform; // fallback تا کرش نکنه
         item.transform.SetParent(handPoint, false);
         item.transform.localPosition = Vector3.zero;
         item.transform.localRotation = Quaternion.identity;
@@ -168,131 +145,80 @@ public class PlayerPicks : MonoBehaviour
     void DisablePhysicsAndColliders(GameObject item)
     {
         if (item == null) return;
-
         foreach (var rb in item.GetComponentsInChildren<Rigidbody>(true))
         {
             rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
-
         foreach (var col in item.GetComponentsInChildren<Collider>(true))
             col.enabled = false;
     }
 
     void EnablePhysicsAndColliders(GameObject item)
     {
+        if (item == null) return;
         foreach (var rb in item.GetComponentsInChildren<Rigidbody>(true))
         {
             rb.isKinematic = false;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
-
         foreach (var col in item.GetComponentsInChildren<Collider>(true))
             col.enabled = true;
     }
-  
-    void PlaceInCarton(PizzaCarton carton)
+
+    GameObject SpawnItem(GameObject prefab)
     {
-        CookableItem cookable = holdingItem.GetComponent<CookableItem>();
-        if (cookable == null)
-        {
-            Debug.Log("Only CookableItem can go in carton");
-            return;
-        }
-
-        if (!carton.CanReceive(cookable))
-        {
-            StartCoroutine(enum_Packing(pitzaNotCookedPanel));
-            return;
-        }
-
-            carton.ReceivePizza(cookable);
-
-        for (int i = 0; i < cookable.transform.childCount - 1; i++)
-            cookable.gameObject.transform.GetChild(i).gameObject.SetActive(false);
-
-        // 🆕 بسیار مهم: بعد از اضافه شدن کارتن، کالایدرها و فیزیک همه فرزندان را خاموش کن
-        // تا Raycast دوربین به خود کارتنِ دست نخوره و به مشتری بخوره
-        DisablePhysicsAndColliders(holdingItem);
-
-        ShowHandVisual();
-        PlayItemSound();
+        if (IsOnline)
+            return PhotonNetwork.Instantiate(prefab.name, handPoint != null ? handPoint.position : transform.position,
+                handPoint != null ? handPoint.rotation : transform.rotation);
+        else
+            return Instantiate(prefab, handPoint != null ? handPoint.position : transform.position,
+                handPoint != null ? handPoint.rotation : transform.rotation);
     }
 
-    void ServePizzaToCustomer(Customer customer)
+    void SafeDestroy(GameObject obj)
     {
-        CookableItem cookable = holdingItem.GetComponent<CookableItem>();
-        if (cookable == null) return;
-
-        if (cookable.CurrentState != PizzaState.Cooked)
-        {
-            StartCoroutine(enum_Packing(pitzaNotCookedPanel));
-            Debug.Log("Pizza is not cooked");
-            return;
-        }
-
-        if (!cookable.IdentifiedType.HasValue)
-        {
-            StartCoroutine(enum_Packing(unpackingPanel));
-            return;
-        }
-    
-        PizzaType type = cookable.IdentifiedType.Value;
-
-        if (CustomerQueue.Instance == null) return;
-        if (CustomerQueue.Instance.FrontCustomer == null) return;
-
-        CustomerQueue.Instance.ServeFrontCustomer(type);
-
-        ClearHandVisual();
-
-        GameObject toDestroy = holdingItem;
-        holdingItem = null;
-        SafeDestroy(toDestroy);
-
-        PlayItemSound();
-
-        if (CustomerOrderPanel.Instance != null)
-            CustomerOrderPanel.Instance.RefreshIfShowing(CustomerQueue.Instance.FrontCustomer);
-    }
-    public IEnumerator enum_Packing(GameObject ga)
-    {
-        ga.SetActive(true);
-        yield return new WaitForSeconds(2);
-        ga.SetActive(false);
-    }
-    void TakePizzaFromTray(PizzaTray tray)
-    {
-        GameObject dough = TakeDough(tray);
-        if (dough == null) return;
-
-        holdingItem = dough;
-        SafeTakeOwnership(holdingItem);
-
-        ParentToHand(holdingItem);
-        DisablePhysicsAndColliders(holdingItem);
-
-        ShowHandVisual();
-        PlayItemSound();
+        if (obj == null) return;
+        if (IsOnline && obj.GetComponent<PhotonView>() != null)
+            PhotonNetwork.Destroy(obj);
+        else
+            Destroy(obj);
     }
 
-    public GameObject TakeDough(PizzaTray tray)
+    void SafeTakeOwnership(GameObject obj)
     {
-        if (!tray.HasDough) return null;
-        GameObject dough = tray.putPoint.GetChild(0).gameObject;
-        dough.transform.SetParent(null);
-        return dough;
+        if (!IsOnline || obj == null) return;
+        PhotonView itemPv = obj.GetComponent<PhotonView>();
+        if (itemPv != null && !itemPv.IsMine)
+            itemPv.TransferOwnership(PhotonNetwork.LocalPlayer);
+    }
+
+    void ShowHandVisual()
+    {
+        if (IsOnline && handVisual != null && holdingItem != null)
+            handVisual.ShowItem(holdingItem.name.Replace("(Clone)", ""));
+    }
+
+    void ClearHandVisual()
+    {
+        if (IsOnline && handVisual != null)
+            handVisual.ClearItem();
     }
 
     void Interact()
     {
+        if (playerCamera == null)
+        {
+            Debug.LogWarning("[PlayerPicks] playerCamera null است!");
+            return;
+        }
+
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactMask))
         {
-            // ---- دست خالی ----
             if (holdingItem == null)
             {
                 Oven oven = hit.collider.GetComponentInParent<Oven>();
@@ -304,40 +230,27 @@ public class PlayerPicks : MonoBehaviour
                 IngredientMachine machine = hit.collider.GetComponentInParent<IngredientMachine>();
                 if (machine != null) { TakeNewItem(machine.itemPrefab); return; }
 
-                // 🆕 اول ببین کارتن روی زمینه؟
+                // اول کارتن روی زمین
                 PizzaCarton cartonOnGround = hit.collider.GetComponentInParent<PizzaCarton>();
                 if (cartonOnGround != null)
                 {
-                    // پیتزای داخل کارتن (والد کارتن) رو به دست بگیر
                     CookableItem cookableParent = cartonOnGround.GetComponentInParent<CookableItem>();
-
                     if (cookableParent != null)
                     {
                         PickGroundItem(cookableParent.gameObject);
                         return;
                     }
-                    else
-                    {
-                        // اگر کارتن خالی بود (بدون پیتزا) خود کارتن رو بردار
-                        PickGroundItem(cartonOnGround.gameObject);
-                        return;
-                    }
+                    PickGroundItem(cartonOnGround.gameObject);
+                    return;
                 }
 
-                // در غیر این صورت AllItem معمولی (خمیر، تاپینگ، پیتزای بدون کارتن)
                 AllItem groundItem = hit.collider.GetComponentInParent<AllItem>();
                 if (groundItem != null) { PickGroundItem(groundItem.gameObject); return; }
             }
-            // ---- دست پر ----
             else
             {
-                // 🆕 بررسی سطل اشغال (باید داخل بلاک دست پر و داخل if Raycast باشه)
                 TrashCan trash = hit.collider.GetComponentInParent<TrashCan>();
-                if (trash != null)
-                {
-                    ThrowInTrash(trash);
-                    return;
-                }
+                if (trash != null) { ThrowInTrash(); return; }
 
                 Customer customer = hit.collider.GetComponentInParent<Customer>();
                 if (customer != null) { ServePizzaToCustomer(customer); return; }
@@ -355,79 +268,61 @@ public class PlayerPicks : MonoBehaviour
 
         if (holdingItem != null) DropItem();
     }
-    void ThrowInTrash(TrashCan trash)
+
+    void ThrowInTrash()
     {
         if (holdingItem == null) return;
-
         ClearHandVisual();
-
         GameObject toDestroy = holdingItem;
         holdingItem = null;
-
         SafeDestroy(toDestroy);
         PlayItemSound();
-
-        Debug.Log("[PlayerPicks] Item thrown in trash.");
-    }
-    void PlaceInOven(Oven oven)
-    {
-        CookableItem cookable = holdingItem.GetComponentInChildren<CookableItem>();
-        if (cookable == null)
-        {
-            Debug.Log("این آیتم قابل پختن نیست");
-            return;
-        }
-
-        if (!oven.CanAccept(cookable))
-        {
-            Debug.Log("تنور پره");
-            return;
-        }
-
-        ClearHandVisual();
-        oven.PlacePizza(cookable);
-        holdingItem = null;
-
-        PlayItemSound();
-    }
-
-    void TakeFromOven(Oven oven)
-    {
-        CookableItem pizza = oven.TakePizza();
-        if (pizza == null) return;
-
-        PickGroundItem(pizza.gameObject);
-
-        string stateStr = pizza.CurrentState switch
-        {
-            PizzaState.Raw => "خام",
-            PizzaState.Cooked => "پخته",
-            PizzaState.Burnt => "سوخته",
-            _ => "?"
-        };
-        Debug.Log("پیتزا از تنور درآمد: " + stateStr);
     }
 
     void TakeNewItem(GameObject prefab)
     {
+        if (prefab == null) return;
         holdingItem = SpawnItem(prefab);
-
         SafeTakeOwnership(holdingItem);
         ParentToHand(holdingItem);
         DisablePhysicsAndColliders(holdingItem);
-
         ShowHandVisual();
         PlayItemSound();
     }
 
     void PickGroundItem(GameObject obj)
     {
+        if (obj == null) return;
         holdingItem = obj;
-
         SafeTakeOwnership(holdingItem);
         ParentToHand(holdingItem);
         DisablePhysicsAndColliders(holdingItem);
+        ShowHandVisual();
+        PlayItemSound();
+    }
 
+    void DropItem()
+    {
+        if (holdingItem == null) return;
+        ClearHandVisual();
+        holdingItem.transform.SetParent(null);
+        if (playerCamera != null)
+            holdingItem.transform.position = playerCamera.transform.position + playerCamera.transform.forward * 1.2f;
+        SafeTakeOwnership(holdingItem);
+        EnablePhysicsAndColliders(holdingItem);
+        holdingItem = null;
+        PlayItemSound();
+    }
+
+    void TakePizzaFromTray(PizzaTray tray)
+    {
+        if (tray == null || !tray.HasDough) return;
+        GameObject dough = tray.putPoint.GetChild(0).gameObject;
+        dough.transform.SetParent(null);
+        holdingItem = dough;
+        SafeTakeOwnership(holdingItem);
+        ParentToHand(holdingItem);
+        DisablePhysicsAndColliders(holdingItem);
         ShowHandVisual();
         PlayItemSound();
     }
@@ -437,7 +332,6 @@ public class PlayerPicks : MonoBehaviour
         AllItem item = holdingItem.GetComponent<AllItem>();
         if (item == null) return;
 
-        // ---- حالت ۱: سینی خالیه → فقط خمیر ----
         if (!tray.HasDough)
         {
             if (item.ingredientType != IngredientType.Dough)
@@ -445,7 +339,6 @@ public class PlayerPicks : MonoBehaviour
                 Debug.Log("اول باید خمیر روی سینی گذاشته شود");
                 return;
             }
-
             if (item.gameObject.name != "Pitza(Clone)" && item.gameObject.name != "PitzaRaw") return;
 
             holdingItem.transform.SetParent(tray.putPoint);
@@ -460,52 +353,80 @@ public class PlayerPicks : MonoBehaviour
 
             ClearHandVisual();
             holdingItem = null;
-
             PlayItemSound();
             return;
         }
 
-        // ---- حالت ۲: خمیر از قبل هست ----
         if (item.ingredientType == IngredientType.Dough)
         {
             Debug.Log("خمیر قبلاً روی سینی قرار گرفته");
             return;
         }
 
-        if (!tray.CanPlace(item))
-        {
-            Debug.Log("این ماده قبلاً روی پیتزا قرار گرفته");
-            return;
-        }
+        if (!tray.CanPlace(item)) return;
 
         Transform visual = tray.Dough.transform.Find(item.ingredientType.ToString());
-        if (visual != null)
-            visual.gameObject.SetActive(true);
+        if (visual != null) visual.gameObject.SetActive(true);
 
         ClearHandVisual();
-
         GameObject toDestroy = holdingItem;
         holdingItem = null;
         SafeDestroy(toDestroy);
-
         PlayItemSound();
     }
 
-    void DropItem()
+    void PlaceInOven(Oven oven)
     {
-        if (holdingItem == null) return;
+        CookableItem cookable = holdingItem.GetComponentInChildren<CookableItem>();
+        if (cookable == null) return;
+        if (!oven.CanAccept(cookable)) return;
 
         ClearHandVisual();
-
-        holdingItem.transform.SetParent(null);
-        holdingItem.transform.position =
-            playerCamera.transform.position +
-            playerCamera.transform.forward * 1.2f;
-
-        SafeTakeOwnership(holdingItem);
-        EnablePhysicsAndColliders(holdingItem);
-
+        oven.PlacePizza(cookable);
         holdingItem = null;
         PlayItemSound();
+    }
+
+    void TakeFromOven(Oven oven)
+    {
+        CookableItem pizza = oven.TakePizza();
+        if (pizza == null) return;
+        PickGroundItem(pizza.gameObject);
+    }
+
+    void PlaceInCarton(PizzaCarton carton)
+    {
+        CookableItem cookable = holdingItem.GetComponent<CookableItem>();
+        if (cookable == null) return;
+        if (!carton.CanReceive(cookable)) return;
+
+        carton.ReceivePizza(cookable);
+        for (int i = 0; i < cookable.transform.childCount - 1; i++)
+            cookable.transform.GetChild(i).gameObject.SetActive(false);
+
+        DisablePhysicsAndColliders(holdingItem);
+        ShowHandVisual();
+        PlayItemSound();
+    }
+
+    void ServePizzaToCustomer(Customer customer)
+    {
+        CookableItem cookable = holdingItem.GetComponent<CookableItem>();
+        if (cookable == null) return;
+        if (cookable.CurrentState != PizzaState.Cooked) return;
+        if (!cookable.IdentifiedType.HasValue) return;
+
+        PizzaType type = cookable.IdentifiedType.Value;
+        if (CustomerQueue.Instance == null) return;
+        if (!CustomerQueue.Instance.ServeFrontCustomer(type)) return;
+
+        ClearHandVisual();
+        GameObject toDestroy = holdingItem;
+        holdingItem = null;
+        SafeDestroy(toDestroy);
+        PlayItemSound();
+
+        if (CustomerOrderPanel.Instance != null)
+            CustomerOrderPanel.Instance.RefreshIfShowing(CustomerQueue.Instance.FrontCustomer);
     }
 }

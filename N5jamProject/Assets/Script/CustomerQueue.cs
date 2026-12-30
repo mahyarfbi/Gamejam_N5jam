@@ -148,15 +148,15 @@ public class CustomerQueue : MonoBehaviour
 
         Customer leavingCustomer = front;
 
-        leavingCustomer.Leave(exitPos, () =>
-        {
-            if (leavingCustomer != null && customers.Contains(leavingCustomer))
-            {
-                customers.Remove(leavingCustomer);
-                RepositionQueue();
-                UpdateFrontCustomer();
-            }
-        }, false); // 🆕 موقع تایم‌اوت صدای دینگ پخش نشه
+       leavingCustomer.Leave(exitPos, () =>
+{
+    if (leavingCustomer != null && customers.Contains(leavingCustomer))
+    {
+        customers.Remove(leavingCustomer);
+        RepositionQueue();
+        UpdateFrontCustomer();
+    }
+}, false); // 🆕 موقع تایم‌اوت صدای دینگ پخش نشه
     }
 
     void SpawnCustomer()

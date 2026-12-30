@@ -10,26 +10,6 @@ public class UIManager : MonoBehaviour
 
     void Awake()
     {
-     PlayerPicks player = FindAnyObjectByType<PlayerPicks>();
-        if(player != null)
-        {
-
-            player.pitzaNotCookedPanel = pitzaNotCookedPanel;
-            player.unpackingPanel = unpackingPanel;
-            player.gamePanel = gamePanel;
-        }
-      
     }
-    private void Start()
-    {
-        PlayerPicks player = FindAnyObjectByType<PlayerPicks>();
-        if (player != null)
-        {
-
-            player.pitzaNotCookedPanel = pitzaNotCookedPanel;
-            player.unpackingPanel = unpackingPanel;
-            player.gamePanel = gamePanel;
-        }
-    }
-
+  
 }
