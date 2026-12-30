@@ -15,6 +15,10 @@ public class GameSceneController : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None;
             }
         }
+        if (Input.GetKeyDown(KeyCode.LeftAlt))
+        {
+            Cursor.lockState = CursorLockMode.None;
+        }
     }
     public void Exit()
     {
